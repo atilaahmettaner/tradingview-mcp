@@ -8,8 +8,8 @@ After setup, you can send messages like:
 
 | Message | What Happens |
 |---------|-------------|
-| `AAPL analiz et` | Live price + RSI/MACD/Bollinger + news sentiment combined |
-| `BTC 2 yılda en iyi strateji neydi?` | Runs all 6 strategies, returns ranked leaderboard |
+| `AAPL analiz et` | Live price + news sentiment |
+| `BTC 2 yılda en iyi strateji neydi?` | Runs all 9 strategies, returns ranked leaderboard |
 | `Bugün piyasalar nasıl?` | S&P500, NASDAQ, BTC/ETH, EUR/USD snapshot |
 
 ## Prerequisites
@@ -151,31 +151,21 @@ To let other users interact with your trading bot, open the Telegram channel in 
 
 ## Available Tools (After Integration)
 
-Your OpenClaw agent will have access to all tradingview tools via the wrapper:
+The agent calls the wrapper (`~/.openclaw/tools/trading.py`) with one of these commands:
 
-### Market Data
-- `yahoo_price` — Real-time price for any stock, crypto, ETF, index
-- `market_snapshot` — Global market overview (S&P500, NASDAQ, BTC, EUR/USD...)
-- `get_prices_bulk` — Multi-symbol price lookup
+| Command | What it returns |
+|---------|-----------------|
+| `price <symbol>` | Yahoo Finance quote for a stock, crypto, ETF, index or FX pair (`AAPL`, `BTC-USD`, `^GSPC`, `EURUSD=X`) |
+| `snapshot` | Global market overview: S&P 500, NASDAQ, VIX, BTC, ETH, EUR/USD, SPY, GLD |
+| `backtest <symbol> [strategy] [period] [interval]` | One strategy backtest; defaults `rsi`, `1y`, `1d` (`1h` also works) |
+| `compare <symbol> [period]` | All 9 strategies ranked on the same symbol; default period `1y` |
+| `walkforward <symbol> [strategy] [period]` | Walk-forward overfitting check; defaults `rsi`, `2y` |
+| `sentiment <symbol>` | News sentiment from Marketaux (needs `MARKETAUX_API_TOKEN`) |
+| `help` | The command and strategy list |
 
-### Technical Analysis
-- `technical_analysis` — 30+ indicators: RSI, MACD, Bollinger, EMA, ATR, ADX...
-- `calculate_rsi`, `calculate_macd`, `calculate_bollinger`, `calculate_supertrend`, etc.
-- `calculate_atr`, `calculate_donchian_channel`
+Strategies: `rsi`, `bollinger`, `macd`, `ema_cross`, `supertrend`, `donchian`, `rsi_pullback`, `keltner_breakout`, `triple_ema`.
 
-### Backtesting
-- `backtest_strategy` — Run RSI / Bollinger / MACD / EMA Cross / Supertrend / Donchian
-  - Supported: `interval="1h"` for hourly, `include_trade_log=True`, `include_equity_curve=True`
-- `compare_strategies` — Rank all 6 strategies by Sharpe ratio
-- `walk_forward_backtest_strategy` — Overfitting detection with robustness score
-
-### Sentiment & News
-- `analyze_sentiment` — licensed news sentiment (Marketaux) for any ticker
-- `fetch_news_summary` — Latest news from financial RSS feeds
-
-### Screener
-- `screener_bullish`, `screener_oversold`, `screener_strong_trend` — TradingView screener
-- `egx_stock_screen` — Egyptian Exchange specific screening
+The wrapper covers prices, backtests and sentiment. Screeners, technical analysis, futures, options and the rest of the 39 tools need an MCP client (Claude, Cursor, ChatGPT, …) connected to the server.
 
 ## Supported Markets
 
