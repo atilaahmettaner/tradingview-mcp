@@ -18,6 +18,7 @@ past 3.0.0 would inject exactly that kind of preset by default.
 """
 from __future__ import annotations
 
+import re
 from typing import Any
 
 try:
@@ -173,12 +174,63 @@ def screen_stocks(
     }
 
 
+# Yahoo Finance's exchange suffixes, for the 0700.HK / THYAO.IS spellings AI
+# clients copy from Yahoo, mapped to TradingView's exchange prefixes.
+_YAHOO_SUFFIX_EXCHANGE = {
+    "HK": "HKEX", "T": "TSE", "L": "LSE", "IS": "BIST", "NS": "NSE", "BO": "BSE",
+    "DE": "XETR", "PA": "EURONEXT", "AS": "EURONEXT", "BR": "EURONEXT",
+    "LS": "EURONEXT", "TO": "TSX", "V": "TSXV", "AX": "ASX", "KS": "KRX",
+    "SS": "SSE", "SZ": "SZSE", "SR": "TADAWUL", "KL": "MYX", "TW": "TWSE",
+    "TWO": "TPEX", "CA": "EGX", "JK": "IDX", "SW": "SIX", "MI": "MIL", "MC": "BME",
+}
+# A ticker without an exchange is looked up on the US venues, preferred in
+# this order. NYSE Arca listings, most ETFs (VOO, GLD, SPY), are AMEX on
+# TradingView.
+_US_VENUES = ("NASDAQ", "NYSE", "AMEX")
+_BARE_TICKER = re.compile(r"^[A-Z][A-Z0-9.]{0,9}$")
+_NOT_A_STOCK = (
+    "an index, future or FX rate, not a stock ticker; yahoo_price quotes those "
+    "(^VIX, GC=F, EURUSD=X)"
+)
+_UNREADABLE = (
+    "expected EXCHANGE:SYMBOL (NASDAQ:NVDA, KRX:005930), a US ticker (NVDA) or "
+    "a Yahoo symbol with an exchange suffix (0700.HK)"
+)
+
+
+def _price_candidates(raw: str) -> tuple[list[str], str | None]:
+    """The TradingView tickers to ask for one requested symbol, or why there
+    are none."""
+    if ":" in raw:
+        return [raw], None
+    if raw.startswith("^") or "=" in raw:
+        return [], _NOT_A_STOCK
+    base, dot, suffix = raw.rpartition(".")
+    if dot and base and suffix in _YAHOO_SUFFIX_EXCHANGE:
+        exchange = _YAHOO_SUFFIX_EXCHANGE[suffix]
+        if exchange == "HKEX":
+            base = base.lstrip("0") or "0"  # Yahoo 0700.HK is HKEX:700
+        return [f"{exchange}:{base}"], None
+    if _BARE_TICKER.match(raw):
+        return [f"{venue}:{raw}" for venue in _US_VENUES], None
+    return [], _UNREADABLE
+
+
 def fetch_stock_prices(tickers: str) -> dict[str, Any]:
     """Current price + daily % change for specific symbols.
 
-    ``tickers`` is a comma-separated list in EXCHANGE:SYMBOL form, e.g.
-    ``"NASDAQ:NVDA, KRX:005930"`` — the exchange prefix is required because
-    the scanner's direct-ticker lookup is exchange-scoped.
+    ``tickers`` is a comma-separated list. ``EXCHANGE:SYMBOL`` (``NASDAQ:NVDA``,
+    ``KRX:005930``) is asked for as is. A bare US ticker (``NVDA``, ``VOO``) is
+    asked for on NASDAQ, NYSE and AMEX in the same request, and Yahoo's
+    exchange-suffix spelling (``0700.HK``, ``THYAO.IS``) is converted. The
+    result names how such inputs were read (``resolved``). Inputs that can't be
+    read as a stock ticker (``^VIX``, ``GC=F``) are listed under ``invalid``
+    with the reason, and the rest are still priced; only a call with no
+    readable ticker at all is an error.
+
+    On the hosted server, in the 30 days to 2026-11-28, 17 of the 20 failed
+    calls listed bare US tickers (an AI asking for NVDA, VOO, GLD … without
+    exchanges) or Yahoo spellings, and one such ticker failed the whole list.
     """
     _require_available()
     parsed = [t.strip().upper() for t in (tickers or "").split(",") if t.strip()]
@@ -189,18 +241,33 @@ def fetch_stock_prices(tickers: str) -> dict[str, Any]:
         )
     if len(parsed) > MAX_PRICE_TICKERS:
         raise ValueError(f"max {MAX_PRICE_TICKERS} tickers per call, got {len(parsed)}")
-    malformed = [t for t in parsed if ":" not in t]
-    if malformed:
+
+    plan: dict[str, list[str]] = {}
+    invalid: list[dict[str, str]] = []
+    for raw in dict.fromkeys(parsed):  # de-duplicated, in the order asked
+        candidates, reason = _price_candidates(raw)
+        if candidates:
+            plan[raw] = candidates
+        else:
+            invalid.append({"ticker": raw, "reason": reason})
+    if not plan:
         raise ValueError(
-            f"tickers must be EXCHANGE:SYMBOL (e.g. NASDAQ:NVDA, KRX:005930); "
-            f"invalid: {malformed}"
+            f"tickers must be EXCHANGE:SYMBOL (e.g. NASDAQ:NVDA, KRX:005930), a US "
+            f"ticker or a Yahoo symbol with an exchange suffix (0700.HK); "
+            f"invalid: {[i['ticker'] for i in invalid]}"
+        )
+    asked = list(dict.fromkeys(t for candidates in plan.values() for t in candidates))
+    if len(asked) > MAX_PRICE_TICKERS:
+        raise ValueError(
+            f"max {MAX_PRICE_TICKERS} tickers per call once bare tickers are looked "
+            f"up on {len(_US_VENUES)} US venues, got {len(asked)}"
         )
 
     # .limit() is load-bearing: the scanner's default page size is 50, so
     # without it a 1,000-ticker request silently returns only 50 rows
     # (measured live 2026-07-14). With it, 1,000 prices come back in one
-    # HTTP request in ~0.5s.
-    query = Query().set_tickers(*parsed).select(*_PRICE_COLUMNS).limit(len(parsed))
+    # HTTP request in ~0.5s. Bare tickers ride in the same request.
+    query = Query().set_tickers(*asked).select(*_PRICE_COLUMNS).limit(len(asked))
     _total, df = query.get_scanner_data(timeout=20)  # requests has no default timeout
     found: dict[str, dict[str, Any]] = {}
     for r in df.to_dict("records"):
@@ -218,12 +285,31 @@ def fetch_stock_prices(tickers: str) -> dict[str, Any]:
         }
         if row["ticker"]:
             found[str(row["ticker"]).upper()] = row
-    missing = [t for t in parsed if t not in found]
-    return {
+
+    rows: list[dict[str, Any]] = []
+    shown: set[str] = set()
+    resolved: dict[str, str] = {}
+    missing: list[str] = []
+    for raw, candidates in plan.items():
+        hit = next((c for c in candidates if c in found), None)
+        if hit is None:
+            missing.append(raw)
+            continue
+        if hit != raw:
+            resolved[raw] = hit
+        if hit not in shown:
+            shown.add(hit)
+            rows.append(found[hit])
+    out: dict[str, Any] = {
         "requested": len(parsed),
-        "returned": len(found),
-        "rows": list(found.values()),
+        "returned": len(rows),
+        "rows": rows,
         # Surface misses explicitly — a silent drop reads as "price service
         # is broken" to the caller, a named miss reads as "typo in my list".
         "not_found": missing,
     }
+    if resolved:
+        out["resolved"] = resolved
+    if invalid:
+        out["invalid"] = invalid
+    return out

@@ -1197,15 +1197,19 @@ async def stock_prices(tickers: str) -> dict:
     """Current price + daily % change for specific stock symbols.
 
     Args:
-        tickers: comma-separated EXCHANGE:SYMBOL list (max 2000 — one
-            upstream request even at full size), e.g.
-            "NASDAQ:NVDA, NASDAQ:TSLA, KRX:005930". The exchange prefix is
-            required — the scanner's direct-ticker lookup is exchange-scoped.
+        tickers: comma-separated list (max 2000 — one upstream request even
+            at full size), e.g. "NASDAQ:NVDA, NASDAQ:TSLA, KRX:005930".
+            EXCHANGE:SYMBOL is asked for as is; a bare US ticker ("NVDA",
+            "VOO") is looked up on NASDAQ, NYSE and AMEX, and a Yahoo symbol
+            with an exchange suffix ("0700.HK", "THYAO.IS") is converted.
+            Indices, futures and FX ("^VIX", "GC=F") are yahoo_price's.
 
     Returns:
         Envelope dict: rows of {ticker, symbol, description, exchange, price,
-        open, high, low, currency, change_percent} plus a not_found list naming any requested
-        ticker the scanner didn't recognize.
+        open, high, low, currency, change_percent}, a not_found list naming any
+        requested ticker the scanner didn't recognize, `resolved` (how bare and
+        Yahoo-style inputs were read) and `invalid` (inputs that aren't stock
+        tickers, with the reason). Only a call with no readable ticker fails.
     """
     try:
         return await asyncio.to_thread(fetch_stock_prices, tickers)
