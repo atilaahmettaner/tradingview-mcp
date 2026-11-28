@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Fixed
+- **`stock_prices` failed on bare US tickers and Yahoo spellings**: it
+  required `EXCHANGE:SYMBOL`, and AI clients list `NVDA, VOO, GLD …` without
+  exchanges, or Yahoo's `0700.HK` and `^VIX`; one such ticker failed the
+  whole call. On the hosted server, in 30 days, 17 of the 20 failed calls were
+  this.
+  - A bare US ticker is asked for on NASDAQ, NYSE and AMEX in the same
+    scanner request (preferred in that order; ETFs such as VOO and GLD are
+    AMEX on TradingView), and Yahoo's exchange suffixes are converted
+    (`0700.HK` → `HKEX:700`, `THYAO.IS` → `BIST:THYAO`). `resolved` says how
+    each was read.
+  - Inputs that aren't stock tickers (`^VIX`, `GC=F`, `EURUSD=X`) go under
+    `invalid` with the reason, and the rest are still priced. Only a call with
+    no readable ticker is an error.
+  - `EXCHANGE:SYMBOL` lists are asked for as before, except that a ticker
+    listed twice is asked for once (checked against all 340 such calls of
+    those 30 days).
 - **`timeframe="24h"` and `exchange="EURONEXT"` were rejected**: AI clients
   ask `top_gainers` for the day's movers as `24h`, and name Euronext as a
   whole. On the hosted server, in 30 days, both were errors (7 and 1 calls).
