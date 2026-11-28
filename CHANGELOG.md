@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Fixed
+- **`timeframe="24h"` and `exchange="EURONEXT"` were rejected**: AI clients
+  ask `top_gainers` for the day's movers as `24h`, and name Euronext as a
+  whole. On the hosted server, in 30 days, both were errors (7 and 1 calls).
+  - `24h` now reads as `1D`, the daily candle. For crypto that is TradingView's
+    day from 00:00 UTC, not a rolling 24 hours. Intervals the server doesn't
+    serve (`30m`, `2h`, `12h`, …) still fail.
+  - `EURONEXT` is accepted. Single-symbol tools take the market whose list has
+    the symbol (`CSG` → Amsterdam, `MC` → Paris; Paris when none does), so the
+    first request goes to the right screener. Scans on `EURONEXT` read the
+    Paris list. A named venue (`EPA`, `AMS`, `BRU`, `LIS`) still decides.
 - **`yahoo_price` failed on spot gold and silver**: Yahoo Finance has no spot
   precious metals. `XAUUSD=X` (spelled like `EURUSD=X`), `XAGUSD=X`, `XAU=X`
   and plain `XAUUSD` answer 404, and `XAU-USD` is an unrelated token quoted

@@ -137,7 +137,7 @@ async def top_gainers(exchange: str = "KUCOIN", timeframe: str = "15m", limit: i
 
     Args:
         exchange: Exchange name — crypto: KUCOIN, BINANCE, BYBIT, MEXC; stocks: EGX, BIST, NASDAQ, NYSE, BURSA, HKEX, SSE, SZSE, TWSE, TPEX, EPA (Euronext Paris), AMS, BRU, LIS, MIL, LSE, SIX, BME, XETRA, FWB, TSX, TSXV, NSE, BSE (India), IDX (Indonesia)
-        timeframe: One of 5m, 15m, 1h, 4h, 1D, 1W, 1M
+        timeframe: One of 5m, 15m, 1h, 4h, 1D, 1W, 1M ("24h" reads as 1D, the daily candle)
         limit: Number of rows to return (max 50)
 
     Returns:
