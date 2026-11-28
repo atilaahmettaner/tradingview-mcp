@@ -87,7 +87,7 @@ try:
 
     elif cmd == "help":
         print("Commands: price <sym> | snapshot | backtest <sym> <strategy> <period> [interval] | compare <sym> [period] | walkforward <sym> [strategy] [period] | sentiment <sym>")
-        print("Strategies: rsi | bollinger | macd | ema_cross | supertrend | donchian | rsi_pullback | keltner_breakout | triple_ema")
+        print("Strategies: rsi | bollinger | macd | ema_cross | supertrend | donchian")
 
     else:
         print(json.dumps({"error": f"Unknown command: {cmd}"}))
