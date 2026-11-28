@@ -76,6 +76,10 @@ If you want an AI clicking around *your* TradingView Desktop — editing Pine Sc
 > [!IMPORTANT]
 > **Not financial advice.** Nothing produced by this software is investment, financial, legal, tax, or accounting advice. tradingview-mcp is an informational and educational analysis tool. Its outputs, including indicators, scores, signals, "trade setups", entries, stop losses, and targets, are computed from third party market data and are **not** recommendations to buy, sell, or hold any asset. It does not execute trades, manage money, or guarantee any result. Trading and investing carry a substantial risk of loss, and you can lose some or all of your capital. Always do your own research and consult a licensed professional before making any financial decision. You are solely responsible for your own decisions and for complying with the laws and regulations that apply to you. Market data may be delayed, inaccurate, or incomplete, and is provided without warranty.
 
+> [!TIP]
+> **Prefer zero setup? Use the hosted version.** [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=tip) serves all 39 tools in Claude, ChatGPT, Cursor, Grok and Copilot — no `uv`, `pandas`, or Python to wrangle, and in Claude, Cursor and Grok you just sign in instead of pasting a key. **From $9/mo (Pro) or $29.99/mo (Pro+ — higher limits), with a 14-day money-back guarantee.** Self-hosting stays free forever; hosted is just for folks who'd rather skip the ops. *(Full self-host vs hosted comparison in Quick Start below.)*
+
+[![Tests](https://github.com/atilaahmettaner/tradingview-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/atilaahmettaner/tradingview-mcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10-3.13](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://www.python.org/downloads/)
 [![PyPI](https://img.shields.io/badge/PyPI-tradingview--mcp--server-orange)](https://pypi.org/project/tradingview-mcp-server/)
@@ -94,7 +98,7 @@ If you want an AI clicking around *your* TradingView Desktop — editing Pine Sc
 | **Backtesting** | ✅ 9 strategies + Walk-forward + Sharpe | ❌ Manual scripting | ✅ Proprietary |
 | **News & Sentiment** | ✅ Licensed news + per-ticker sentiment (Marketaux) | ❌ Separate setup | ✅ Terminal |
 | **Market Data** | ✅ Live / Real-Time | Historical / Delayed | Live |
-| **API Keys** | **None required** | Multiple (OpenAI, etc.) | N/A |
+| **API Keys** | **None for market data** (free Marketaux key for news) | Multiple (OpenAI, etc.) | N/A |
 
 ---
 
@@ -155,27 +159,9 @@ other tools work normally.
 
 On Linux, replace `/Users/YOUR_USERNAME` with `/home/YOUR_USERNAME`. On Windows, use `%USERPROFILE%\.local\bin\uvx.exe`.
 
-### Codex Plugin Config
+### Codex
 
-This repository also includes mcp-only Codex plugin metadata:
-
-- `.codex-plugin/plugin.json`
-- `.codex-mcp.json`
-
-The plugin uses the same PyPI package entrypoint:
-
-```json
-{
-  "mcpServers": {
-    "tradingview": {
-      "command": "uvx",
-      "args": ["--from", "tradingview-mcp-server", "tradingview-mcp"]
-    }
-  }
-}
-```
-
-After installing or enabling the Codex plugin, restart Codex so the MCP server is loaded in the next session. Depending on your Codex version, `codex mcp list` may show registered MCP servers, but tool availability should be verified in a fresh Codex session.
+This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.codex-mcp.json`) that runs the same PyPI package. Setup: [INSTALLATION.md → Codex Plugin](INSTALLATION.md#codex-plugin).
 
 ### Or run from source
 ```bash
@@ -205,6 +191,12 @@ TradingView launched its own MCP server in public beta on 16 Sep 2026. It is a g
 ## 🛠️ Troubleshooting
 
 ### 🪟 Windows: `MCP error -32001: Request timed out` on first launch
+
+Python 3.14 is not supported yet: add `"--python", "3.13"` to the `uvx` args.
+
+<details>
+<summary>Symptom, cause and two fixes</summary>
+<br>
 
 Symptom — you see this in the Claude Desktop logs shortly after adding the config:
 
@@ -242,6 +234,8 @@ uv tool install --python 3.13 tradingview-mcp-server
 After the install finishes, start Claude Desktop with the normal config and the server will come up instantly (cache is already warm).
 
 > _Credit: [@wyh4444](https://github.com/wyh4444) for the original report in [#24](https://github.com/atilaahmettaner/tradingview-mcp/issues/24)._
+
+</details>
 
 ---
 
