@@ -1,6 +1,7 @@
 from __future__ import annotations
 import os
 import re
+from functools import lru_cache
 from typing import Optional, Set, Tuple
 
 ALLOWED_TIMEFRAMES: Set[str] = {"5m", "15m", "1h", "4h", "1D", "1W", "1M"}
@@ -25,6 +26,11 @@ _TIMEFRAME_ALIASES = {
     "1440": "1D",
     "d": "1D",
     "w": "1W",
+    # "24h" is how AI clients ask for the day's movers (top_gainers saw it 7
+    # times in a month, every one an INVALID_TIMEFRAME). It reads as the daily
+    # candle, TradingView's 1D, which for crypto opens at 00:00 UTC rather
+    # than being a rolling 24 hours.
+    "24h": "1D",
 }
 
 # Exchanges that represent stock markets (not crypto)
@@ -41,6 +47,7 @@ STOCK_EXCHANGES: Set[str] = {
     # venue's canonical name (its coinlist file); the rest are aliases that
     # COINLIST_ALIASES points at the same file.
     "epa", "paris", "enx",              # Euronext Paris
+    "euronext",                         # any Euronext market, found from the symbol
     "ams", "aex",                       # Euronext Amsterdam
     "bru", "enb",                       # Euronext Brussels
     "lis", "elp",                       # Euronext Lisbon
@@ -102,6 +109,9 @@ EXCHANGE_SCREENER = {
     "tasi": "ksa",          # alias: Tadawul All Share Index
     # ── European + Canadian stock markets (TradingView country slugs) ──
     "epa": "france", "paris": "france", "enx": "france",     # Euronext Paris
+    # Bare EURONEXT: Paris for scans; single-symbol tools take the market whose
+    # list has the symbol (resolve_screener_for_symbol).
+    "euronext": "france",
     "ams": "netherlands", "aex": "netherlands",              # Euronext Amsterdam
     "bru": "belgium", "enb": "belgium",                      # Euronext Brussels
     "lis": "portugal", "elp": "portugal",                    # Euronext Lisbon
@@ -161,7 +171,7 @@ _EXCHANGE_TV_PREFIX: dict = {
     "tadawul": "TADAWUL",
     "tasi": "TADAWUL",
     # ── European + Canadian TV symbol prefixes ──
-    "epa": "EURONEXT", "paris": "EURONEXT", "enx": "EURONEXT",
+    "epa": "EURONEXT", "paris": "EURONEXT", "enx": "EURONEXT", "euronext": "EURONEXT",
     "ams": "EURONEXT", "aex": "EURONEXT",
     "bru": "EURONEXT", "enb": "EURONEXT",
     "lis": "EURONEXT", "elp": "EURONEXT",
@@ -183,7 +193,7 @@ _EXCHANGE_TV_PREFIX: dict = {
 # Exchange aliases that read their venue's coinlist instead of shipping a
 # duplicate file: alias -> canonical name (= the coinlist file's stem).
 COINLIST_ALIASES: dict = {
-    "paris": "epa", "enx": "epa",
+    "paris": "epa", "enx": "epa", "euronext": "epa",
     "aex": "ams",
     "enb": "bru",
     "elp": "lis",
@@ -389,6 +399,19 @@ def get_market_type(exchange: str) -> str:
     return EXCHANGE_SCREENER.get(exchange.strip().lower(), "crypto")
 
 
+# The four markets behind the one EURONEXT prefix, in the order a bare
+# EURONEXT symbol is looked up (Paris first, as before).
+_EURONEXT_MARKETS = ("epa", "ams", "bru", "lis")
+
+
+@lru_cache(maxsize=len(_EURONEXT_MARKETS))
+def _euronext_listing(market: str) -> frozenset:
+    """``EURONEXT:<ticker>`` entries of one Euronext market's coinlist."""
+    # Imported here: the coinlist module imports this one.
+    from tradingview_mcp.core.services.coinlist import load_symbols
+    return frozenset(s.strip().upper() for s in load_symbols(market))
+
+
 def resolve_screener_for_symbol(full_symbol: str, exchange: str) -> str:
     """Pick the TradingView screener for an already-resolved symbol.
 
@@ -408,8 +431,14 @@ def resolve_screener_for_symbol(full_symbol: str, exchange: str) -> str:
         # "crypto", found nothing, and venue fallback answered with a
         # different company sharing the ticker (EPA MC -> NYSE:MC).
         venue = (exchange or "").strip().lower()
-        if _EXCHANGE_TV_PREFIX.get(venue) == "EURONEXT":
+        if venue != "euronext" and _EXCHANGE_TV_PREFIX.get(venue) == "EURONEXT":
             return EXCHANGE_SCREENER[venue]
+        # Bare EURONEXT (or a non-Euronext venue) names no market: take the
+        # one whose list has the symbol, so EURONEXT:CSG (Amsterdam) is asked
+        # for on the Amsterdam screener instead of failing on Paris first.
+        for market in _EURONEXT_MARKETS:
+            if full_symbol.upper() in _euronext_listing(market):
+                return EXCHANGE_SCREENER[market]
         return "france"
     return (EXCHANGE_SCREENER.get(prefix)
             or _TA_ONLY_SCREENERS.get(prefix)
