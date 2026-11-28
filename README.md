@@ -50,8 +50,7 @@ Backtest an RSI strategy on BTC on the daily timeframe
 
 > [!NOTE]
 > Independent open-source project — **not affiliated with, endorsed by, or associated with TradingView Inc.** "TradingView" is a trademark of its respective owner; this project consumes third-party market data and is not a TradingView product.
-
-> [!NOTE]
+>
 > **Does it need — or risk — your TradingView account? No.** This server does **not** log into, scrape, or automate a TradingView session, and it requires no TradingView account or API key. Market data is fetched server-side from public endpoints, so there is no account of yours in the loop and no browser/UI automation. *(This is different from MCP servers that drive the TradingView Desktop app via Chrome DevTools.)* You are responsible for ensuring your own use complies with the terms of any data source you point it at.
 
 <details>
@@ -161,7 +160,7 @@ On Linux, replace `/Users/YOUR_USERNAME` with `/home/YOUR_USERNAME`. On Windows,
 
 ### Codex
 
-This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.codex-mcp.json`) that runs the same PyPI package. Setup: [INSTALLATION.md → Codex Plugin](INSTALLATION.md#codex-plugin).
+This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.codex-mcp.json`) that runs the same PyPI package. Setup: [INSTALLATION.md → Codex Plugin](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/INSTALLATION.md#codex-plugin).
 
 ### Or run from source
 ```bash
@@ -253,9 +252,7 @@ Tools that have adopted the structured error format return either their normal p
 
 **Why:** the previous `[]` / `{"error": "Analysis failed: ..."}` strings made it impossible to distinguish "no matches today" from "upstream rate-limit cliff." The new envelope is programmatically branchable by `code`, and `retryable` tells the caller whether waiting and retrying can help (upstream storms pass; a missing dependency won't fix itself).
 
-**Full coverage** (every failure mode — upstream outage, empty symbol list, missing dependency, unexpected exception — returns an envelope, never a raw string/traceback): `top_gainers`, `top_losers`, `bollinger_scan`, `rating_filter`, `volume_breakout_scanner`, `smart_volume_scanner`.
-
-**Partial adoption** (main error paths return envelopes): `coin_analysis`, `volume_confirmation_analysis`, `consecutive_candles_scan`, `futures_market_overview`, `futures_top_movers`, `stock_prices`, and the backtest input guards. Remaining tools migrate in batches — tracked in [#76](https://github.com/atilaahmettaner/tradingview-mcp/issues/76).
+**Coverage:** 28 of the 39 tools build their errors with the envelope helpers (some only on their main error paths). Not migrated yet: `market_sentiment`, `financial_news`, the three backtest tools, `yahoo_price`, `market_snapshot`, `bitcoin_market_pulse`, `stock_extended_hours`, `futures_category_snapshot` and `futures_watchlist`; tracked in [#76](https://github.com/atilaahmettaner/tradingview-mcp/issues/76).
 
 **Detecting an error:**
 
