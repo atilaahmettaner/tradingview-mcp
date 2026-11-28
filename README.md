@@ -10,7 +10,6 @@
 <a href="https://trendshift.io/repositories/25110" target="_blank"><img src="https://trendshift.io/api/badge/repositories/25110" alt="atilaahmettaner%2Ftradingview-mcp | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
 **TradingView MCP server** — real-time market data, technical indicators, screeners, and backtesting for Claude, ChatGPT, Cursor, Copilot, and any MCP client. Stocks, crypto, forex & futures across global exchanges.
-Backtesting + live sentiment + Yahoo Finance + 39 technical-analysis tools — the most complete TradingView MCP toolkit, all in one server.
 
 **Don't want to install anything?** [TradingMCP](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=top_cta), the hosted version of this server, gives you all 39 tools in your AI app. In Claude, Cursor or Grok, add `https://mcp.tradingmcp.ai/mcp` as a connector and sign in: no key to paste. ChatGPT, Copilot and other MCP clients connect with a private link. From $9/mo with a 14-day money-back guarantee; self-hosting stays free.
 
@@ -28,11 +27,7 @@ Backtesting + live sentiment + Yahoo Finance + 39 technical-analysis tools — t
 
 **[Morning market brief in one prompt](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=brief):** ask "give me this morning's market brief" and get global indices, futures, the Bitcoin pulse and the hosted Markets panel in one answer. Charts are drawn right in the chat (demo below). In Grok Bot, [add the Market Brief bot](https://x.ai/bot/7KuzDNTqOKomzcZirrvdz) to get one on weekday mornings.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/.github/assets/tradingview-mcp-demo.gif" width="820" alt="TradingView MCP in an AI chat: ask for the top gainers on Binance and get ranked, real-time results — one of 39 tools" />
-</p>
-
-**🆕 The [hosted version (TradingMCP)](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=charts) now draws.** Ask for a chart and an interactive candlestick view (1d / 1h / 15m, optional Bollinger overlay) renders live **inside the conversation** via MCP Apps — and the AI reads the band values back to you:
+**The [hosted version (TradingMCP)](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=charts) draws charts.** Ask for a chart and an interactive candlestick view (1d / 1h / 15m, optional Bollinger overlay) renders live **inside the conversation** via MCP Apps — and the AI reads the band values back to you:
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/docs/assets/bollinger-15m-chart-demo.gif" width="820" alt="MCP Apps demo: asking Claude for a 15-minute Bollinger chart — an interactive candlestick chart with Bollinger Bands renders inside the conversation and Claude analyzes the band values" />
@@ -40,9 +35,6 @@ Backtesting + live sentiment + Yahoo Finance + 39 technical-analysis tools — t
 
 **[Add one URL and sign in](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=paste_url) (or `pip install`), then just ask.** Real output, straight from the live server:
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/assets/showcase-top-gainers.png" width="820" alt="Real output: top crypto gainers on KuCoin with 24h change, RSI and signal — ranked table returned in chat" />
-</p>
 <p align="center">
   <img src="https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/assets/showcase-gold-mtf.png" width="820" alt="Real output: multi-timeframe gold analysis — weekly to 15m trend alignment with a LEAN BULLISH verdict" />
 </p>
@@ -87,52 +79,13 @@ If you want an AI clicking around *your* TradingView Desktop — editing Pine Sc
 > [!TIP]
 > **Prefer zero setup? Use the hosted version.** [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=tip) serves all 39 tools in Claude, ChatGPT, Cursor, Grok and Copilot — no `uv`, `pandas`, or Python to wrangle, and in Claude, Cursor and Grok you just sign in instead of pasting a key. **From $9/mo (Pro) or $29.99/mo (Pro+ — higher limits), with a 14-day money-back guarantee.** Self-hosting stays free forever; hosted is just for folks who'd rather skip the ops. *(Full self-host vs hosted comparison in Quick Start below.)*
 
+[![Tests](https://github.com/atilaahmettaner/tradingview-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/atilaahmettaner/tradingview-mcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10-3.13](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://www.python.org/downloads/)
-[![MCP Ready](https://img.shields.io/badge/MCP-Ready-brightgreen)](https://modelcontextprotocol.com/)
-[![OpenClaw Ready](https://img.shields.io/badge/OpenClaw-Ready-blueviolet)](https://openclaw.ai)
-[![Version](https://img.shields.io/badge/version-v0.9.0-blue)](https://github.com/atilaahmettaner/tradingview-mcp/releases)
 [![PyPI](https://img.shields.io/badge/PyPI-tradingview--mcp--server-orange)](https://pypi.org/project/tradingview-mcp-server/)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-pink?logo=github-sponsors)](https://github.com/sponsors/atilaahmettaner)
 
 > **⭐ If this tool improves your workflow, please star the repo and consider [sponsoring](https://github.com/sponsors/atilaahmettaner) — it keeps the project alive and growing!**
-
-<a href="https://github.com/sponsors/atilaahmettaner">
-  <img src="https://img.shields.io/badge/☕_Coffee_($5)-Sponsor-orange?style=for-the-badge&logo=github-sponsors" alt="Sponsor $5"/>
-</a>
-<a href="https://github.com/sponsors/atilaahmettaner">
-  <img src="https://img.shields.io/badge/🚀_Supporter_($15)-Sponsor-blueviolet?style=for-the-badge&logo=github-sponsors" alt="Sponsor $15"/>
-</a>
-<a href="https://github.com/sponsors/atilaahmettaner">
-  <img src="https://img.shields.io/badge/💎_Pro_($30)-Sponsor-gold?style=for-the-badge&logo=github-sponsors" alt="Sponsor $30"/>
-</a>
-
----
-
-## 🎥 Framework Demo
-
-https://github-production-user-asset-6210df.s3.amazonaws.com/67838093/478689497-4a605d98-43e8-49a6-8d3a-559315f6c01d.mp4
-
----
-
-## 🆕 What's New
-
-**Stability & Strategy Expansion (May 2026)**
-
-- **Async hot-path tools** — 7 high-traffic tools (`yahoo_price`, `stock_extended_hours`, `top_gainers`, `volume_breakout_scanner`, `multi_timeframe_analysis`, `financial_news`, `combined_analysis`) converted to `async def`. FastMCP runs sync tools serialized on the event loop — async unlocks real intra-server parallelism so concurrent tool calls actually overlap. `combined_analysis` additionally fans its 3 sub-calls out via `asyncio.gather` for ~3× wall-clock improvement on the power tool. `yahoo_price` / `stock_extended_hours` use `httpx.AsyncClient` for true non-blocking I/O; sync-library tools (`tradingview_ta`, `tradingview-screener`, `feedparser`) are off-loaded via `asyncio.to_thread`. *(PR — open)*
-- **9 backtest strategies** (up from 6) — added `rsi_pullback`, `keltner_breakout`, and `triple_ema`, covering trend-pullback, ATR-normalized breakout, and SMA200-filtered EMA cross edges. `compare_strategies` now ranks the full 9.
-- **Resilience layer** — automatic retry + 60-second TTL cache on the TradingView screener provider, eliminating transient `"Expecting value"` errors on `combined_analysis` and `multi_timeframe_analysis`. *(PR [#32](https://github.com/atilaahmettaner/tradingview-mcp/pull/32) — merged)*
-- **Financial news service rebuild** — replaces deprecated Reuters RSS endpoints with Yahoo Finance, MarketWatch, and CNBC. Fixes the long-standing `count: 0` bug on `financial_news`. *(PR [#33](https://github.com/atilaahmettaner/tradingview-mcp/pull/33) — merged)*
-- **TA throttle** — caps concurrent `tradingview_ta` calls (default 4) + min 0.8s spacing between starts. Prevents parallel bursts of `combined_analysis` / `multi_timeframe_analysis` from hitting TradingView's empty-body rate-limit cliff. Tunable via env vars. *(PR [#34](https://github.com/atilaahmettaner/tradingview-mcp/pull/34) — merged)*
-- **Walk-forward backtesting** (`walk_forward_backtest_strategy`) — train/test split with overfitting verdict (ROBUST / MODERATE / WEAK / OVERFITTED).
-- **Hourly (1h) timeframe** support across `backtest_strategy`, `compare_strategies`, and `walk_forward_backtest_strategy`.
-- **Full trade log + equity curve** outputs (`include_trade_log=True`, `include_equity_curve=True`).
-
----
-
-## 🏗️ Architecture
-
-![tradingview-mcp Architecture](https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/assets/architecture.png)
 
 ---
 
@@ -145,7 +98,7 @@ https://github-production-user-asset-6210df.s3.amazonaws.com/67838093/478689497-
 | **Backtesting** | ✅ 9 strategies + Walk-forward + Sharpe | ❌ Manual scripting | ✅ Proprietary |
 | **News & Sentiment** | ✅ Licensed news + per-ticker sentiment (Marketaux) | ❌ Separate setup | ✅ Terminal |
 | **Market Data** | ✅ Live / Real-Time | Historical / Delayed | Live |
-| **API Keys** | **None required** | Multiple (OpenAI, etc.) | N/A |
+| **API Keys** | **None for market data** (free Marketaux key for news) | Multiple (OpenAI, etc.) | N/A |
 
 ---
 
@@ -206,27 +159,9 @@ other tools work normally.
 
 On Linux, replace `/Users/YOUR_USERNAME` with `/home/YOUR_USERNAME`. On Windows, use `%USERPROFILE%\.local\bin\uvx.exe`.
 
-### Codex Plugin Config
+### Codex
 
-This repository also includes mcp-only Codex plugin metadata:
-
-- `.codex-plugin/plugin.json`
-- `.codex-mcp.json`
-
-The plugin uses the same PyPI package entrypoint:
-
-```json
-{
-  "mcpServers": {
-    "tradingview": {
-      "command": "uvx",
-      "args": ["--from", "tradingview-mcp-server", "tradingview-mcp"]
-    }
-  }
-}
-```
-
-After installing or enabling the Codex plugin, restart Codex so the MCP server is loaded in the next session. Depending on your Codex version, `codex mcp list` may show registered MCP servers, but tool availability should be verified in a fresh Codex session.
+This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.codex-mcp.json`) that runs the same PyPI package. Setup: [INSTALLATION.md → Codex Plugin](INSTALLATION.md#codex-plugin).
 
 ### Or run from source
 ```bash
@@ -256,6 +191,12 @@ TradingView launched its own MCP server in public beta on 16 Sep 2026. It is a g
 ## 🛠️ Troubleshooting
 
 ### 🪟 Windows: `MCP error -32001: Request timed out` on first launch
+
+Python 3.14 is not supported yet: add `"--python", "3.13"` to the `uvx` args.
+
+<details>
+<summary>Symptom, cause and two fixes</summary>
+<br>
 
 Symptom — you see this in the Claude Desktop logs shortly after adding the config:
 
@@ -294,11 +235,17 @@ After the install finishes, start Claude Desktop with the normal config and the 
 
 > _Credit: [@wyh4444](https://github.com/wyh4444) for the original report in [#24](https://github.com/atilaahmettaner/tradingview-mcp/issues/24)._
 
+</details>
+
 ---
 
 ## ⚠️ Error Envelope Format
 
-Tools that have adopted the structured error format return either their normal payload **or** an error envelope:
+Tools that have adopted the structured error format return either their normal payload **or** an error envelope, so a caller can tell "no matches today" from an upstream outage.
+
+<details>
+<summary>Envelope shape, which tools use it, and how to detect it</summary>
+<br>
 
 ```json
 {"error": {"code": "ALL_BATCHES_FAILED", "message": "All 5 batches failed; first error: JSONDecodeError(...)", "batches_attempted": 5, "batches_failed": 5, "first_error": "...", "retryable": true}}
@@ -326,11 +273,18 @@ else:
 
 Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/src/tradingview_mcp/core/errors.py).
 
+</details>
+
 ---
 
 ## 📱 Use via Telegram, WhatsApp & More (OpenClaw)
 
 Connect this server to **Telegram, WhatsApp, Discord** and 20+ messaging platforms using [OpenClaw](https://openclaw.ai) — a self-hosted AI gateway. **Tested & verified on Hetzner VPS (Ubuntu 24.04).**
+
+👉 **[Full OpenClaw Setup Guide →](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/OPENCLAW.md)**
+
+<details>
+<summary>Quick setup, model choice and common mistakes</summary>
 
 ### How It Works
 
@@ -415,21 +369,7 @@ backtest RSI strategy for AAPL, 1 year
 compare all strategies for BTC-USD
 ```
 
-👉 **[Full OpenClaw Setup Guide →](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/OPENCLAW.md)**
-
----
-
-
-
-
-
-Unlike basic screeners, this framework deploys **specialized AI agents** that debate findings in real-time:
-
-1. **🛠️ Technical Analyst** — Bollinger Bands (±3 proprietary rating), RSI, MACD
-2. **🌊 Sentiment & Momentum Analyst** — Reddit community sentiment + price momentum
-3. **🛡️ Risk Manager** — Volatility, drawdown risk, mean-reversion signals
-
-*Output: `STRONG BUY` / `BUY` / `HOLD` / `SELL` / `STRONG SELL` with confidence score*
+</details>
 
 ---
 
@@ -448,13 +388,13 @@ Unlike basic screeners, this framework deploys **specialized AI agents** that de
 - `bollinger` — Bollinger Band mean reversion
 - `macd` — MACD golden/death cross
 - `ema_cross` — EMA 20/50 Golden/Death Cross
-- `supertrend` — ATR-based Supertrend trend following 🔥
+- `supertrend` — ATR-based Supertrend trend following
 - `donchian` — Donchian Channel breakout (Turtle Trader style)
-- `rsi_pullback` — Dip-buy in confirmed uptrend (SMA50>SMA200 + RSI<40 entry) 🆕
-- `keltner_breakout` — ATR-normalized breakout (EMA20 + 2·ATR upper band) 🆕
-- `triple_ema` — EMA 20/50 cross gated by SMA200 trend filter 🆕
+- `rsi_pullback` — Dip-buy in confirmed uptrend (SMA50>SMA200 + RSI<40 entry)
+- `keltner_breakout` — ATR-normalized breakout (EMA20 + 2·ATR upper band)
+- `triple_ema` — EMA 20/50 cross gated by SMA200 trend filter
 
-> 🆕 strategies require `period='1y'` or `'2y'` so the SMA200 trend filter can complete its warmup.
+> `rsi_pullback`, `keltner_breakout` and `triple_ema` need `period='1y'` or `'2y'` so the SMA200 trend filter can complete its warmup.
 
 **Metrics you get:** Win Rate, Total Return, Sharpe Ratio, Calmar Ratio, Max Drawdown, Profit Factor, Expectancy, Best/Worst Trade, vs Buy-and-Hold, with **realistic commission + slippage simulation**.
 
@@ -468,16 +408,39 @@ Example prompt: "Compare all 9 strategies on MSFT for 2 years"
 
 ---
 
-### 💰 Yahoo Finance — Real-Time Prices *(New in v0.6.0)*
+### 📈 Technical Analysis — One Symbol
 
 | Tool | Description |
 |------|-------------|
-| `yahoo_price` | Real-time quote: price, change %, 52w high/low, market state |
+| `coin_analysis` | Full technical readout for one coin or stock on any supported exchange and timeframe. |
+| `multi_timeframe_analysis` | Weekly → Daily → 4H → 1H → 15m trend alignment with one verdict. |
+| `volume_confirmation_analysis` | Whether volume confirms the price move, for one symbol. |
+| `smart_money_analysis` | Banker / hot-money accumulation read from price and volume history. |
+| `multi_agent_analysis` | Three rule sets (trend & bands, momentum, volatility & structure) weigh one symbol and return BUY, SELL or HOLD with how strongly they agree. |
+
+### 🔍 Scanners — Whole Exchange
+
+| Tool | Description |
+|------|-------------|
+| `top_gainers` | Top gainers for an exchange and timeframe, with Bollinger Band context. |
+| `top_losers` | Top losers for an exchange and timeframe. |
+| `bollinger_scan` | Bollinger squeeze detection (low band width). |
+| `rating_filter` | Filter by Bollinger Band rating, from −3 (strong sell) to +3 (strong buy). |
+| `volume_breakout_scanner` | Volume spike together with a price breakout. |
+| `smart_volume_scanner` | Volume, RSI and price change combined. |
+| `consecutive_candles_scan` | Runs of consecutive growing or shrinking candles. |
+| `advanced_candle_pattern` | Candle pattern analysis across timeframes. |
+
+### 💰 Prices & Market Overview
+
+| Tool | Description |
+|------|-------------|
+| `yahoo_price` | Quote from Yahoo Finance: price, change %, 52w high/low, market state |
 | `market_snapshot` | Global overview: S&P500, NASDAQ, VIX, BTC, ETH, EUR/USD, SPY, GLD |
+| `bitcoin_market_pulse` | BTC price, dominance, total crypto market cap and a risk read (CoinGecko). |
+| `stock_extended_hours` | US pre-market and after-hours prices. |
 
-**Supports:** Stocks (AAPL, TSLA, NVDA), Crypto (BTC-USD, ETH-USD, SOL-USD), ETFs (SPY, QQQ, GLD), Indices (^GSPC, ^DJI, ^IXIC, ^VIX), FX (EURUSD=X), Turkish (THYAO.IS, SASA.IS)
-
----
+**`yahoo_price` supports:** Stocks (AAPL, TSLA, NVDA), Crypto (BTC-USD, ETH-USD, SOL-USD), ETFs (SPY, QQQ, GLD), Indices (^GSPC, ^DJI, ^IXIC, ^VIX), FX (EURUSD=X), Turkish (THYAO.IS, SASA.IS)
 
 ### 🌍 Global Stock Screener — Common & Preferred Shares
 
@@ -486,30 +449,44 @@ Example prompt: "Compare all 9 strategies on MSFT for 2 years"
 | `stock_screener` | List common or preferred stocks for any TradingView country market (america, korea, germany, brazil, …) with price, currency, % change, dividend yield — ranked by market cap. The API twin of TradingView's "Common stock" / "Preferred stock" symbol-search filter. |
 | `stock_prices` | Direct price lookup for specific symbols (comma-separated `EXCHANGE:SYMBOL`, e.g. `NASDAQ:NVDA, KRX:005930`) — price, currency, daily % change, with unrecognized tickers named in `not_found`. |
 
----
-
-### 🧠 AI Sentiment & Intelligence
+### 🧠 News & Sentiment (Marketaux)
 
 | Tool | Description |
 |------|-------------|
-| `market_sentiment` | Reddit sentiment across finance communities (bullish/bearish score, top posts) |
-| `financial_news` | Live RSS headlines from Yahoo Finance, MarketWatch, CNBC, CoinDesk, CoinTelegraph |
-| `combined_analysis` | **Power Tool**: TradingView technicals + Reddit sentiment + live news → confluence decision. Now backed by retry + 60s cache for resilience against transient screener errors. |
+| `financial_news` | Latest financial headlines from Marketaux (licensed), optionally for one symbol. |
+| `market_sentiment` | News sentiment for a stock or coin: bullish/bearish score and the articles behind it. |
+| `combined_analysis` | **Power Tool**: technicals + news sentiment + headlines for one symbol, and whether they agree. |
 
----
+Self-hosting? These three need a free `MARKETAUX_API_TOKEN` (see Quick Start).
 
-### 📈 Technical Analysis Core
+### 📉 Futures
 
 | Tool | Description |
 |------|-------------|
-| `get_technical_analysis` | Full TA: RSI, MACD, Bollinger, 23 indicators with BUY/SELL/HOLD |
-| `get_multiple_analysis` | Bulk TA for multiple symbols at once |
-| `get_bollinger_band_analysis` | Proprietary ±3 BB rating system |
-| `get_stock_decision` | 3-layer decision engine (ranking + trade setup + quality score) |
-| `screen_stocks` | Multi-exchange screener with 20+ filter criteria |
-| `scan_by_signal` | Scan by signal type (oversold, trending, breakout...) |
-| `get_candlestick_patterns` | 15 candlestick pattern detector |
-| `get_multi_timeframe_analysis` | Weekly→Daily→4H→1H→15m alignment analysis |
+| `futures_market_overview` | Most-traded futures contracts by volume (equity index, energy, metals, agriculture, rates, FX, crypto). |
+| `futures_top_movers` | Futures contracts with the biggest moves today. |
+| `futures_category_snapshot` | Quotes for the major front-month contracts in one category (e.g. ES1!, CL1!, GC1!). |
+| `futures_watchlist` | The full categorized list of well-known front-month futures symbols. |
+
+### 🧾 US Options
+
+| Tool | Description |
+|------|-------------|
+| `stock_options_chain` | Full options chain (calls + puts) for a US stock and one expiry. |
+| `stock_options_unusual_activity` | Strikes with unusual volume vs open interest, plus call vs put volume. |
+
+### 🇪🇬 Egyptian Exchange (EGX)
+
+| Tool | Description |
+|------|-------------|
+| `egx_market_overview` | Overview of the EGX market. |
+| `egx_index_analysis` | One EGX index with constituent performance and indicators. |
+| `egx_sector_scan` | EGX stocks by sector. |
+| `egx_sector_scanner` | Sector rotation: hot and cold sectors with top picks. |
+| `egx_stock_screener` | Ranks EGX stocks and finds actionable setups. |
+| `egx_smart_money_scanner` | Ranks index constituents by smart-money accumulation. |
+| `egx_trade_plan` | Full trade plan for one EGX stock. |
+| `egx_fibonacci_retracement` | Fibonacci retracement levels for one EGX stock. |
 
 ---
 
@@ -520,7 +497,7 @@ Example prompt: "Compare all 9 strategies on MSFT for 2 years"
 | **Binance** | Crypto screener, all pairs |
 | **KuCoin / Bybit+** | Crypto screener |
 | **NASDAQ / NYSE** | US stocks (AAPL, TSLA, NVDA...) |
-| **EGX (Egypt)** | `egx_market_overview`, `egx_stock_screener`, `egx_trade_plan`, `egx_fibonacci_retracement` |
+| **EGX (Egypt)** | 8 dedicated `egx_*` tools (above) |
 | **Turkish (BIST)** | Via TradingView screener |
 | **Europe & Canada** | Euronext (Paris, Amsterdam, Brussels, Lisbon), LSE, Xetra, Frankfurt, Milan, SIX, Madrid, TSX, TSX Venture |
 | **India & Indonesia** | NSE, BSE (NIFTY, BANKNIFTY, SENSEX), IDX (Jakarta Composite) |
@@ -533,8 +510,8 @@ Example prompt: "Compare all 9 strategies on MSFT for 2 years"
 You: "Give me a full market snapshot right now"
 AI: [market_snapshot] → S&P500 -3.4%, BTC +0.1%, VIX 31 (+13%), EUR/USD 1.15
 
-You: "What is Reddit saying about NVDA?"
-AI: [market_sentiment] → Strongly Bullish (0.41) | 23 posts | 18 bullish
+You: "What's the news sentiment on NVDA?"
+AI: [market_sentiment] → Strongly Bullish (0.41) | 3 articles | 2 bullish
 
 You: "Backtest RSI strategy on BTC-USD for 2 years"
 AI: [backtest_strategy] → +31.5% return | 100% win rate | 2 trades | B&H: -5%
@@ -546,7 +523,7 @@ You: "Run walk-forward backtest on supertrend for SPY"
 AI: [walk_forward_backtest_strategy] → Verdict: ROBUST (avg robustness 0.92) | OOS return +8.5%
 
 You: "Analyze TSLA with all signals: technical + sentiment + news"
-AI: [combined_analysis] → BUY (Technical STRONG BUY + Bullish Reddit + Positive news)
+AI: [combined_analysis] → Technical STRONG BUY confirmed by Bullish news sentiment (3 articles analyzed) | confidence HIGH
 ```
 
 ---
@@ -564,25 +541,6 @@ This framework is **free and open source**, built in spare time. If it saves you
 <a href="https://github.com/sponsors/atilaahmettaner">
   <img src="https://img.shields.io/badge/Become_a_Sponsor-pink?style=for-the-badge&logo=github-sponsors" alt="Sponsor"/>
 </a>
-
-Every sponsor directly funds new features like Walk-Forward Backtesting, Twitter/X sentiment, and managed cloud hosting.
-
----
-
-## 📋 Roadmap
-
-- [x] TradingView technical analysis (30+ indicators)
-- [x] Multi-exchange screener (Binance, KuCoin, MEXC, EGX, US, European, Canadian, Indian and Indonesian stocks)
-- [x] Reddit sentiment analysis
-- [x] Live financial news (Yahoo / MarketWatch / CNBC / CoinDesk / CoinTelegraph)
-- [x] Yahoo Finance real-time prices
-- [x] Backtesting engine (9 strategies + Sharpe / Calmar / Expectancy)
-- [x] Walk-forward backtesting (overfitting detection)
-- [x] Resilience layer (retry + TTL cache) on screener provider
-- [x] Hourly (1h) backtesting timeframe
-- [ ] Twitter/X market sentiment
-- [ ] Paper trading simulation
-- [ ] Managed cloud hosting (no local setup)
 
 ---
 
