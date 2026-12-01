@@ -4,7 +4,7 @@ description: AI Trading Intelligence — live prices, backtesting (6 strategies)
 metadata: { "openclaw": { "emoji": "📈", "always": true, "homepage": "https://github.com/atilaahmettaner/tradingview-mcp" } }
 ---
 
-# TradingView MCP — AI Trading Intelligence
+# TradingMCP — AI Trading Intelligence
 
 You have a trading intelligence tool available via bash. **NEVER use `sessions_spawn` or ask for an agent ID for trading tasks.** Run commands directly.
 

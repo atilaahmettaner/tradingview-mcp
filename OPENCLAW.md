@@ -1,6 +1,6 @@
-# TradingView MCP × OpenClaw Integration
+# TradingMCP × OpenClaw Integration
 
-Use [OpenClaw](https://openclaw.ai) to connect your **tradingview-mcp** AI Trading Intelligence Framework to **Telegram, WhatsApp, Discord**, and 20+ other channels — so you can ask trading questions in plain language from any device.
+Use [OpenClaw](https://openclaw.ai) to connect your **TradingMCP** AI Trading Intelligence Framework to **Telegram, WhatsApp, Discord**, and 20+ other channels — so you can ask trading questions in plain language from any device.
 
 ## What This Enables
 
@@ -20,7 +20,7 @@ After setup, you can send messages like:
 
 ## Setup (5 Minutes)
 
-You don't need to configure `mcpServers` inside OpenClaw. Instead, we use a lightweight `trading.py` wrapper that acts as a bridge between the OpenClaw agent and the `tradingview-mcp` library.
+You don't need to configure `mcpServers` inside OpenClaw. Instead, we use a lightweight `trading.py` wrapper that acts as a bridge between the OpenClaw agent and the TradingMCP library.
 
 ### 1. Install Dependencies
 
@@ -29,8 +29,8 @@ You don't need to configure `mcpServers` inside OpenClaw. Instead, we use a ligh
 curl -LsSf https://astral.sh/uv/install.sh | sh
 source ~/.bashrc
 
-# Install tradingview-mcp-server
-uv tool install tradingview-mcp-server
+# Install the server
+uv tool install "git+https://github.com/atilaahmettaner/tradingmcp"
 ```
 
 ### 2. Configure Telegram (or other channel)
@@ -54,7 +54,7 @@ This is what tells the agent how to act as a trader.
 ```bash
 mkdir -p ~/.agents/skills/tradingview-mcp ~/.openclaw/tools
 
-# Download the TradingView skill (instructions)
+# Download the skill (instructions)
 curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/openclaw/SKILL.md \
   -o ~/.agents/skills/tradingview-mcp/SKILL.md
 
@@ -211,4 +211,4 @@ The server uses a direct + proxy fallback. Without a proxy, some symbols may fai
 
 ---
 
-For more, see the [tradingview-mcp README](https://github.com/atilaahmettaner/tradingview-mcp).
+For more, see the [TradingMCP README](https://github.com/atilaahmettaner/tradingview-mcp).

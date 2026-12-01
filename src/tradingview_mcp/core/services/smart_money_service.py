@@ -1,7 +1,7 @@
 """
 Smart-money / banker-fund proxy indicators.
 
-Volume-and-momentum decompositions in the spirit of the popular TradingView
+Volume-and-momentum decompositions in the spirit of the popular public
 "banker fund" family (MCDX, blackcat L3 fund-flow oscillators, smart-money
 scripts). These are ORIGINAL implementations of the publicly documented
 formula shapes — not copies of any closed-source script (MCDX Plus, LOKEN

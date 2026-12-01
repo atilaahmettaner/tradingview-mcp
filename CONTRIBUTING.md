@@ -1,6 +1,6 @@
-# 🤝 Contributing to TradingView MCP Server
+# 🤝 Contributing to TradingMCP
 
-Thank you for your interest in contributing to the TradingView MCP Server! This project aims to provide the best market analysis tools for AI assistants and traders.
+Thank you for your interest in contributing to TradingMCP! This project aims to provide the best market analysis tools for AI assistants and traders.
 
 ## 🌟 Ways to Contribute
 
@@ -133,39 +133,39 @@ def test_real_market_data():
 
 ### Function Documentation
 ```python
-def analyze_bollinger_bands(
+def analyze_price_history(
     symbol: str,
-    exchange: str = "KUCOIN", 
-    timeframe: str = "1D"
+    period: str = "6mo",
+    interval: str = "1d"
 ) -> dict:
-    """Analyze Bollinger Bands for a specific symbol.
+    """Analyze price history for a specific symbol.
     
-    Provides comprehensive Bollinger Band analysis including band width,
-    position relative to bands, and trading signals.
+    Fetches candles from Yahoo Finance and reports the price change,
+    the highest price and the lowest price over the period.
     
     Args:
-        symbol: Trading symbol (e.g., "BTCUSDT", "AAPL")
-        exchange: Exchange name (KUCOIN, BINANCE, etc.)
-        timeframe: Time interval (5m, 15m, 1h, 4h, 1D, 1W, 1M)
+        symbol: Yahoo Finance symbol (e.g., "AAPL", "BTC-USD")
+        period: History window (1mo, 3mo, 6mo, 1y, 2y)
+        interval: Candle interval (1d or 1h)
         
     Returns:
         dict: Analysis results containing:
-            - band_width: Float indicating volatility
-            - position: String describing price position
-            - signal: Trading signal (BUY, SELL, NEUTRAL)
-            - rating: Integer rating (-3 to +3)
+            - candles_analyzed: Integer count of candles used
+            - change_pct: Float price change over the period, in percent
+            - period_high: Highest price in the period
+            - period_low: Lowest price in the period
             
     Raises:
         ValueError: If symbol format is invalid
-        RuntimeError: If exchange data is unavailable
+        RuntimeError: If Yahoo Finance data is unavailable
         
     Examples:
-        >>> analyze_bollinger_bands("BTCUSDT", "KUCOIN", "1D")
+        >>> analyze_price_history("AAPL", "6mo", "1d")
         {
-            "band_width": 0.0342,
-            "position": "upper_50_percent", 
-            "signal": "BUY",
-            "rating": 2
+            "candles_analyzed": 126,
+            "change_pct": 8.42,
+            "period_high": 237.49,
+            "period_low": 196.21
         }
     """
 ```
@@ -191,7 +191,7 @@ def analyze_bollinger_bands(
    Brief description of changes
 
    ## Changes Made
-   - Added new exchange support for XYZ
+   - Added a new backtest strategy
    - Fixed bug in Bollinger Band calculation
    - Updated documentation
 
@@ -258,7 +258,6 @@ We recognize valuable contributions:
 ## 🎯 Project Goals
 
 ### Short-term (Q1 2025):
-- [ ] Add support for 5 more exchanges
 - [ ] Implement advanced pattern recognition
 - [ ] Improve error handling and fallbacks
 - [ ] Add comprehensive test suite
@@ -285,4 +284,4 @@ We recognize valuable contributions:
 
 ---
 
-**Thank you for contributing to the TradingView MCP Server! Together, we're building the future of AI-powered market analysis. 🚀📈**
+**Thank you for contributing to TradingMCP! Together, we're building the future of AI-powered market analysis. 🚀📈**

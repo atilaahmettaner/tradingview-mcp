@@ -24,6 +24,6 @@ changelog (unless you prefer otherwise).
 - This server holds no user credentials of its own; the only secrets it
   reads are optional API tokens from environment variables
   (`MARKETAUX_API_TOKEN`, `PROXY_*`). Never commit a `.env` file.
-- All market data comes from third-party upstreams (TradingView, Yahoo
-  Finance, Marketaux); treat tool output as informational, not as trading
+- All market data comes from third-party upstreams (Yahoo Finance,
+  CoinGecko, Marketaux); treat tool output as informational, not as trading
   advice.
