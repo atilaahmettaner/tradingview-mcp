@@ -1,13 +1,16 @@
-# 🛠️ Installation Guide - TradingView MCP Server
+# 🛠️ Installation Guide - TradingMCP
 
-> ☁️ **This is the self-hosting guide (free, MIT).** Prefer to skip the setup entirely? [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=installation), the hosted version of this server, gives you the same 39 tools in your AI app. In Claude, Cursor or Grok, add `https://mcp.tradingmcp.ai/mcp` as a connector and sign in: no key to paste. ChatGPT, Copilot and other MCP clients connect with a private link. From $9/mo with a 14-day money-back guarantee; self-hosting stays free.
+> ☁️ **This is the self-hosting guide (free, MIT).** Prefer to skip the setup entirely? [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=installation), the hosted version of this server, gives you these tools in your AI app. In Claude, Cursor or Grok, add `https://mcp.tradingmcp.ai/mcp` as a connector and sign in: no key to paste. ChatGPT, Copilot and other MCP clients connect with a private link. From $9/mo with a 14-day money-back guarantee; self-hosting stays free.
 
 ## Prerequisites
 
 - **Python 3.10-3.13**
 - **UV Package Manager** (for dependency management)
+- **Git** (to install the server from this repository)
 - **Claude Desktop or Codex** (for MCP integration)
-- **Internet Connection** (for TradingView data access)
+- **Internet Connection** (for market data access)
+
+> The tradingview-mcp-server package on PyPI is an earlier release with a different tool set. Install from this repository until a new package is published.
 
 ## Step-by-Step Installation
 
@@ -46,7 +49,7 @@ This repository includes mcp-only Codex plugin metadata:
 - `.codex-plugin/plugin.json`
 - `.codex-mcp.json`
 
-The bundled Codex MCP configuration uses the PyPI package:
+The bundled Codex MCP configuration runs the server from this repository:
 
 ```json
 {
@@ -55,7 +58,7 @@ The bundled Codex MCP configuration uses the PyPI package:
       "command": "uvx",
       "args": [
         "--from",
-        "tradingview-mcp-server",
+        "git+https://github.com/atilaahmettaner/tradingmcp",
         "tradingview-mcp"
       ]
     }
@@ -65,7 +68,7 @@ The bundled Codex MCP configuration uses the PyPI package:
 
 After enabling the plugin in Codex, restart Codex so the MCP server is loaded in the next session.
 
-Depending on your Codex version, `codex mcp list` may show registered MCP servers. To verify tool availability, start a fresh Codex session and ask it to show the available TradingView tools.
+Depending on your Codex version, `codex mcp list` may show registered MCP servers. To verify tool availability, start a fresh Codex session and ask it to show the available TradingMCP tools.
 
 #### Claude Desktop
 
@@ -99,7 +102,7 @@ Open the config file and add this configuration:
         "tool",
         "run",
         "--from",
-        "git+https://github.com/atilaahmettaner/tradingview-mcp.git",
+        "git+https://github.com/atilaahmettaner/tradingmcp",
         "tradingview-mcp"
       ]
     }
@@ -121,7 +124,7 @@ Open the config file and add this configuration:
         "tool",
         "run",
         "--from",
-        "git+https://github.com/atilaahmettaner/tradingview-mcp.git",
+        "git+https://github.com/atilaahmettaner/tradingmcp",
         "tradingview-mcp"
       ]
     }
@@ -140,15 +143,15 @@ After adding the configuration:
 
 Ask Claude:
 ```
-"Can you show me the available TradingView tools?"
+"Can you show me the available TradingMCP tools?"
 ```
 
 You should see tools like:
-- `top_gainers`
-- `top_losers` 
-- `bollinger_scan`
-- `coin_analysis`
-- `consecutive_candles_scan`
+- `yahoo_price`
+- `market_snapshot`
+- `backtest_strategy`
+- `smart_money_analysis`
+- `stock_options_chain`
 
 ## Windows-Specific Installation Steps
 
@@ -299,28 +302,27 @@ python src/tradingview_mcp/server.py
 
 Ask Claude these questions to verify everything works:
 
-1. **Market Screening:**
+1. **Market Overview:**
    ```
-   "Show me top 5 crypto gainers on KuCoin in 15 minutes"
-   ```
-
-2. **Technical Analysis:**
-   ```
-   "Analyze Bitcoin with all technical indicators"
+   "How are the markets doing right now?"
    ```
 
-3. **Pattern Detection:**
+2. **Price Quote:**
    ```
-   "Find coins with Bollinger Band squeeze (BBW < 0.05)"
+   "What is Apple's stock price?"
+   ```
+
+3. **Backtest:**
+   ```
+   "Backtest an RSI strategy on BTC-USD over the last year"
    ```
 
 ### Expected Results
 
 You should get detailed responses with:
-- ✅ Real-time price data
-- ✅ Technical indicator values
-- ✅ Bollinger Band ratings
-- ✅ Market analysis insights
+- ✅ Index, crypto and FX levels with the day's change (`market_snapshot`)
+- ✅ A quote with change percent and 52-week range (`yahoo_price`)
+- ✅ Backtest metrics such as total return, win rate, Sharpe ratio and max drawdown (`backtest_strategy`)
 
 ## Troubleshooting
 
@@ -361,17 +363,17 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 ### Issue 3: "No data found" errors
 
-**Solution:** API or exchange issue
-- Try different exchanges (KuCoin usually works best)
-- Use standard symbols (e.g., "BTCUSDT", "ETHUSDT")
-- Check timeframe format ("15m", "1h", "1D")
+**Solution:** Symbol or API token issue
+- Use Yahoo Finance symbols (e.g., "AAPL", "BTC-USD", "EURUSD=X", "^GSPC", "THYAO.IS")
+- Write crypto as "BTC-USD", not "BTCUSDT"
+- `financial_news` and `market_sentiment` need `MARKETAUX_API_TOKEN` (see [Advanced Configuration](#advanced-configuration))
+- Outside market hours a quote is the last close
 
 ### Issue 4: Slow responses
 
 **Solution:** Normal behavior for first requests
 - First request may take 10-30 seconds (warming up)
 - Subsequent requests are much faster
-- Consider smaller limits (5-10 items vs 50)
 
 ### Issue 5: Permission errors
 
@@ -396,19 +398,16 @@ chmod -R 755 ~/path/to/tradingview-mcp
 ## Performance Optimization
 
 ### Best Practices:
-1. **Use KuCoin exchange** - Most reliable data source
-2. **Start with standard timeframes** - 15m, 1h, 1D work best  
-3. **Limit results** - Use 5-10 items for faster responses
-4. **Cache requests** - Avoid rapid repeated requests
-
-### Recommended Exchanges by Reliability:
-1. 🥇 **KuCoin** - Fastest, most reliable
-2. 🥈 **BIST** - Turkish stocks, very stable
-3. 🥉 **Binance** - Good but may have rate limits
+1. **Cache requests** - Avoid rapid repeated requests
+2. **News and sentiment are cached for 4 hours** - A second question about the same symbol does not call Marketaux again
+3. **Start backtests on daily data** - `1h` backtests load many more bars than `1d` and take longer
 
 ## Advanced Configuration
 
-### Custom Timeouts:
+### News and Sentiment Token:
+
+`financial_news` and `market_sentiment` need a [Marketaux](https://www.marketaux.com/) API token. Set it in the `env` block:
+
 ```json
 {
   "mcpServers": {
@@ -418,11 +417,11 @@ chmod -R 755 ~/path/to/tradingview-mcp
         "tool",
         "run", 
         "--from",
-        "git+https://github.com/atilaahmettaner/tradingview-mcp.git",
+        "git+https://github.com/atilaahmettaner/tradingmcp",
         "tradingview-mcp"
       ],
       "env": {
-        "TIMEOUT": "30"
+        "MARKETAUX_API_TOKEN": "your_token_here"
       }
     }
   }

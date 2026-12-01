@@ -39,7 +39,7 @@ class ErrorCode(str, Enum):
     INVALID_TIMEFRAME = "INVALID_TIMEFRAME"
     INVALID_PARAMETER = "INVALID_PARAMETER"
 
-    # Upstream (TradingView / Yahoo / RSS feeds)
+    # Upstream (Yahoo Finance / CoinGecko / Marketaux)
     UPSTREAM_RATE_LIMIT = "UPSTREAM_RATE_LIMIT"
     UPSTREAM_TIMEOUT = "UPSTREAM_TIMEOUT"
     UPSTREAM_ERROR = "UPSTREAM_ERROR"

@@ -1,1 +1,1 @@
-"""TradingView MCP server package."""
+"""TradingMCP server package."""

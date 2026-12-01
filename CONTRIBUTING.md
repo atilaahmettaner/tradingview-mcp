@@ -1,6 +1,6 @@
-# 🤝 Contributing to TradingView MCP Server
+# 🤝 Contributing to TradingMCP
 
-Thank you for your interest in contributing to the TradingView MCP Server! This project aims to provide the best market analysis tools for AI assistants and traders.
+Thank you for your interest in contributing to TradingMCP! This project aims to provide the best market analysis tools for AI assistants and traders.
 
 ## 🌟 Ways to Contribute
 
@@ -86,12 +86,11 @@ src/tradingview_mcp/
 │   ├── services/         # Market data services
 │   ├── utils/           # Utility functions
 │   └── indicators/      # Technical indicators
-├── coinlist/            # Exchange symbol lists
 └── __init__.py
 ```
 
 ### Naming Conventions
-- **Functions:** `snake_case` (e.g., `get_top_gainers`)
+- **Functions:** `snake_case` (e.g., `get_market_snapshot`)
 - **Classes:** `PascalCase` (e.g., `MarketAnalyzer`)
 - **Constants:** `UPPER_SNAKE_CASE` (e.g., `DEFAULT_LIMIT`)
 - **Files:** `snake_case.py` (e.g., `market_utils.py`)
@@ -101,38 +100,28 @@ src/tradingview_mcp/
 ### Unit Tests
 ```python
 # Example test structure
-import pytest
-from src.tradingview_mcp.server import top_gainers
+from tradingview_mcp.core.utils.validators import normalize_yahoo_symbol
 
-def test_top_gainers_basic():
-    """Test basic top_gainers functionality"""
-    result = top_gainers(exchange="KUCOIN", limit=5)
-    
-    assert "symbols" in result
-    assert len(result["symbols"]) <= 5
-    assert result["exchange"] == "KUCOIN"
+def test_spot_gold_maps_to_futures():
+    """Yahoo has no spot gold, so XAUUSD is quoted from GC=F"""
+    assert normalize_yahoo_symbol("XAUUSD") == "GC=F"
 
-def test_top_gainers_invalid_exchange():
-    """Test error handling for invalid exchange"""
-    result = top_gainers(exchange="INVALID")
-    assert "error" in result
+def test_plain_symbol_is_uppercased():
+    assert normalize_yahoo_symbol("aapl") == "AAPL"
 ```
 
 ### Integration Tests
 ```python
+import asyncio
+from tradingview_mcp.server import yahoo_price
+
 def test_real_market_data():
     """Test with real market data (requires internet)"""
-    result = top_gainers(exchange="KUCOIN", timeframe="1D", limit=3)
-    
+    result = asyncio.run(yahoo_price("AAPL"))
+
     # Should get real data
-    assert "symbols" in result
-    assert len(result["symbols"]) > 0
-    
-    # Validate data structure
-    for symbol in result["symbols"]:
-        assert "symbol" in symbol
-        assert "changePercent" in symbol
-        assert isinstance(symbol["changePercent"], (int, float))
+    assert result["symbol"] == "AAPL"
+    assert isinstance(result["price"], (int, float))
 ```
 
 ### Test Coverage
@@ -140,101 +129,43 @@ def test_real_market_data():
 - Test both success and error paths
 - Include edge cases and boundary conditions
 
-## 🔧 Common Development Tasks
-
-### Adding a New Exchange
-1. **Update Exchange Lists:**
-   ```python
-   # In core/utils/validators.py
-   EXCHANGE_SCREENER = {
-       "NEW_EXCHANGE": "crypto",  # or "america", "turkey"
-       # ... existing exchanges
-   }
-   ```
-
-2. **Add Symbol List:**
-   ```bash
-   # Create coinlist/new_exchange.txt
-   echo "BTCUSDT\nETHUSDT\n..." > coinlist/new_exchange.txt
-   ```
-
-3. **Test Integration:**
-   ```python
-   # Test the new exchange
-   result = top_gainers(exchange="NEW_EXCHANGE")
-   ```
-
-### Adding New Technical Indicators
-1. **Create Indicator Function:**
-   ```python
-   # In core/indicators/custom.py
-   def calculate_custom_indicator(prices: List[float]) -> float:
-       """Calculate custom technical indicator"""
-       # Implementation here
-       return result
-   ```
-
-2. **Integrate in Analysis:**
-   ```python
-   # In server.py coin_analysis function
-   custom_value = calculate_custom_indicator(price_data)
-   result["technical_indicators"]["custom"] = custom_value
-   ```
-
-### Adding New Markets
-1. **Research TradingView Markets:**
-   - Check available markets in tradingview-screener
-   - Test data availability and reliability
-
-2. **Update Market Mappings:**
-   ```python
-   # Add market configuration
-   MARKET_CONFIGS = {
-       "NEW_MARKET": {
-           "screener": "new_market_code",
-           "timeframes": ["5m", "15m", "1h", "1D"],
-           "supported_symbols": ["SYMBOL1", "SYMBOL2"]
-       }
-   }
-   ```
-
 ## 📖 Documentation Standards
 
 ### Function Documentation
 ```python
-def analyze_bollinger_bands(
+def analyze_price_history(
     symbol: str,
-    exchange: str = "KUCOIN", 
-    timeframe: str = "1D"
+    period: str = "6mo",
+    interval: str = "1d"
 ) -> dict:
-    """Analyze Bollinger Bands for a specific symbol.
+    """Analyze price history for a specific symbol.
     
-    Provides comprehensive Bollinger Band analysis including band width,
-    position relative to bands, and trading signals.
+    Fetches candles from Yahoo Finance and reports the price change,
+    the highest price and the lowest price over the period.
     
     Args:
-        symbol: Trading symbol (e.g., "BTCUSDT", "AAPL")
-        exchange: Exchange name (KUCOIN, BINANCE, etc.)
-        timeframe: Time interval (5m, 15m, 1h, 4h, 1D, 1W, 1M)
+        symbol: Yahoo Finance symbol (e.g., "AAPL", "BTC-USD")
+        period: History window (1mo, 3mo, 6mo, 1y, 2y)
+        interval: Candle interval (1d or 1h)
         
     Returns:
         dict: Analysis results containing:
-            - band_width: Float indicating volatility
-            - position: String describing price position
-            - signal: Trading signal (BUY, SELL, NEUTRAL)
-            - rating: Integer rating (-3 to +3)
+            - candles_analyzed: Integer count of candles used
+            - change_pct: Float price change over the period, in percent
+            - period_high: Highest price in the period
+            - period_low: Lowest price in the period
             
     Raises:
         ValueError: If symbol format is invalid
-        RuntimeError: If exchange data is unavailable
+        RuntimeError: If Yahoo Finance data is unavailable
         
     Examples:
-        >>> analyze_bollinger_bands("BTCUSDT", "KUCOIN", "1D")
+        >>> analyze_price_history("AAPL", "6mo", "1d")
         {
-            "band_width": 0.0342,
-            "position": "upper_50_percent", 
-            "signal": "BUY",
-            "rating": 2
+            "candles_analyzed": 126,
+            "change_pct": 8.42,
+            "period_high": 237.49,
+            "period_low": 196.21
         }
     """
 ```
@@ -260,7 +191,7 @@ def analyze_bollinger_bands(
    Brief description of changes
 
    ## Changes Made
-   - Added new exchange support for XYZ
+   - Added a new backtest strategy
    - Fixed bug in Bollinger Band calculation
    - Updated documentation
 
@@ -322,13 +253,11 @@ We recognize valuable contributions:
 
 ### Common Questions:
 - **How to debug API rate limits?** Use MCP Inspector with verbose logging
-- **Adding new timeframes?** Check TradingView screener support first  
 - **Performance optimization?** Focus on reducing API calls and caching
 
 ## 🎯 Project Goals
 
 ### Short-term (Q1 2025):
-- [ ] Add support for 5 more exchanges
 - [ ] Implement advanced pattern recognition
 - [ ] Improve error handling and fallbacks
 - [ ] Add comprehensive test suite
@@ -355,4 +284,4 @@ We recognize valuable contributions:
 
 ---
 
-**Thank you for contributing to the TradingView MCP Server! Together, we're building the future of AI-powered market analysis. 🚀📈**
+**Thank you for contributing to TradingMCP! Together, we're building the future of AI-powered market analysis. 🚀📈**

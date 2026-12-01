@@ -42,10 +42,9 @@ A clear and concise description of what actually happened.
 ```
 
 ## 📊 Data Context
-- **Exchange:** [e.g. KUCOIN, BINANCE]
-- **Symbol:** [e.g. BTCUSDT, AAPL]
-- **Timeframe:** [e.g. 15m, 1D]
-- **Tool Used:** [e.g. top_gainers, coin_analysis]
+- **Symbol:** [e.g. AAPL, BTC-USD]
+- **Period / interval:** [e.g. 1y, 1d]
+- **Tool Used:** [e.g. yahoo_price, backtest_strategy]
 
 ## 🖼️ Screenshots/Logs
 If applicable, add screenshots or error logs to help explain your problem.
@@ -64,5 +63,5 @@ Add any other context about the problem here. For example:
 - [ ] I have searched existing issues for similar problems
 - [ ] I have tried restarting Claude Desktop
 - [ ] I have verified my MCP configuration syntax
-- [ ] I have tested with different exchanges/symbols
+- [ ] I have tested with different symbols
 - [ ] I have included all relevant information above

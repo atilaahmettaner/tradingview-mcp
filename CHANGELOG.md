@@ -4,33 +4,22 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Removed
+- **Every tool that read TradingView data, and the two libraries behind them**
+  (`tradingview-ta`, `tradingview-screener`). The server no longer contacts
+  TradingView. 26 tools are gone: `coin_analysis`, `multi_timeframe_analysis`,
+  `combined_analysis`, `multi_agent_analysis`, `volume_confirmation_analysis`,
+  the scanners (`top_gainers`, `top_losers`, `bollinger_scan`, `rating_filter`,
+  `consecutive_candles_scan`, `advanced_candle_pattern`,
+  `volume_breakout_scanner`, `smart_volume_scanner`), `stock_screener`,
+  `stock_prices`, the four `futures_*` tools and seven of the EGX tools
+  (`egx_smart_money_scanner` stays). The `exchanges://list` resource and the
+  bundled exchange symbol lists went with them.
+  - 13 tools remain: quotes and the market snapshot, extended hours, options,
+    smart-money analysis, backtests, news and sentiment.
+  - `pandas`, `python-dateutil` and `requests` are no longer dependencies.
+
 ### Fixed
-- **`stock_prices` failed on bare US tickers and Yahoo spellings**: it
-  required `EXCHANGE:SYMBOL`, and AI clients list `NVDA, VOO, GLD …` without
-  exchanges, or Yahoo's `0700.HK` and `^VIX`; one such ticker failed the
-  whole call. On the hosted server, in 30 days, 17 of the 20 failed calls were
-  this.
-  - A bare US ticker is asked for on NASDAQ, NYSE and AMEX in the same
-    scanner request (preferred in that order; ETFs such as VOO and GLD are
-    AMEX on TradingView), and Yahoo's exchange suffixes are converted
-    (`0700.HK` → `HKEX:700`, `THYAO.IS` → `BIST:THYAO`). `resolved` says how
-    each was read.
-  - Inputs that aren't stock tickers (`^VIX`, `GC=F`, `EURUSD=X`) go under
-    `invalid` with the reason, and the rest are still priced. Only a call with
-    no readable ticker is an error.
-  - `EXCHANGE:SYMBOL` lists are asked for as before, except that a ticker
-    listed twice is asked for once (checked against all 340 such calls of
-    those 30 days).
-- **`timeframe="24h"` and `exchange="EURONEXT"` were rejected**: AI clients
-  ask `top_gainers` for the day's movers as `24h`, and name Euronext as a
-  whole. On the hosted server, in 30 days, both were errors (7 and 1 calls).
-  - `24h` now reads as `1D`, the daily candle. For crypto that is TradingView's
-    day from 00:00 UTC, not a rolling 24 hours. Intervals the server doesn't
-    serve (`30m`, `2h`, `12h`, …) still fail.
-  - `EURONEXT` is accepted. Single-symbol tools take the market whose list has
-    the symbol (`CSG` → Amsterdam, `MC` → Paris; Paris when none does), so the
-    first request goes to the right screener. Scans on `EURONEXT` read the
-    Paris list. A named venue (`EPA`, `AMS`, `BRU`, `LIS`) still decides.
 - **`yahoo_price` failed on spot gold and silver**: Yahoo Finance has no spot
   precious metals. `XAUUSD=X` (spelled like `EURUSD=X`), `XAGUSD=X`, `XAU=X`
   and plain `XAUUSD` answer 404, and `XAU-USD` is an unrelated token quoted
@@ -42,40 +31,6 @@ All notable changes to this project will be documented in this file.
   in `note` and echoes `requested_symbol`. `smart_money_analysis` resolves
   the same symbols the same way (`XAUUSD` on OANDA was a 404) and adds the
   same `note`.
-- **Futures and commodity requests to the TA tools were errors**: AI clients
-  pass the futures venue as the exchange (`coin_analysis("CL1!", "NYMEX")`,
-  `CME 6E1!`, `CBOT_MINI YM1!`, `COMEX GC1!`, `CBOE VIX`) or ask for oil, gas,
-  copper or an index as a CFD the scanners don't serve (`TVC:USOIL`,
-  `OANDA:BCOUSD`, `CAPITALCOM:US30`). `coin_analysis`,
-  `multi_timeframe_analysis` and `combined_analysis` answered
-  INVALID_EXCHANGE, SYMBOL_NOT_FOUND or NO_DATA (21 calls in 30 days on the
-  hosted server). They now:
-  - analyse gold, silver, platinum and palladium futures on the TVC spot
-    feed the symbol aliases already used (`GC1!` on COMEX → `TVC:GOLD`), and
-    say so in `resolution_note`;
-  - answer other contracts and those CFDs with the futures contract on the
-    same underlying and the `futures_category_snapshot` call that quotes it
-    (`use_instead`, `note`), not an error;
-  - point VIX on Cboe at `yahoo_price("^VIX")` and `market_snapshot`.
-- **`coin_analysis` took ~20s while TradingView was refusing requests, then
-  called hour-old numbers "real-time"**: TradingView answers tradingview_ta's
-  requests with empty bodies in bursts of minutes. Every call after the
-  first failure slept out the 15s failure cooldown and retried three times;
-  on the hosted server none of those waits brought live data back (week to
-  2026-11-14: 171 failed fetches, none recovered), and the call ended on the
-  stale cache, up to an hour old, still labelled `"timestamp": "real-time"`.
-  `multi_timeframe_analysis` and the scans slept through the same cooldown
-  although their scanner requests never failed.
-  - While TradingView is refusing, the TA fetch answers from the stale cache
-    at once, or makes a single attempt when nothing is cached. It no longer
-    sleeps. The first failure of a burst keeps its two retries.
-  - A stale `coin_analysis` answer says so: `"timestamp": "delayed"`,
-    `data_age_seconds` and a `data_note`. It no longer pairs the old
-    indicators with a live ATR.
-  - `coin_analysis` has a time budget (`TRADINGVIEW_MCP_TA_DEADLINE_S`,
-    default 8s): each attempt's timeout is cut to what is left, and no retry
-    starts that the budget can't cover.
-  - The scanner path cools down only after its own failures.
 - **`compare_strategies` could name a strategy with no trades the winner**:
   the leaderboard was sorted by return alone, and a strategy that never
   trades reports 0%. When buy-and-hold and every strategy that traded lost
@@ -84,87 +39,6 @@ All notable changes to this project will be documented in this file.
   Strategies that traded now rank first, by return; strategies without
   trades rank last and are never the winner. `winner` is null when no
   strategy traded, and `warnings` names the strategies without trades.
-- **No volume baseline in the TA-based tools** (`coin_analysis`,
-  `multi_timeframe_analysis`, the stock score and trade quality, and the EGX
-  tools): the indicator helpers divided by a `volume.SMA20` column that
-  tradingview_ta never requests and TradingView's scanner doesn't have. The
-  effects:
-  - `volume_analysis` always had a null ratio and a "Normal" signal.
-  - The timeframe context never mentioned volume.
-  - The stock score's volume points, breakout bonus and low-volume penalty
-    never applied, nor did trade quality's volume and liquidity points.
-  - `egx_sector_scanner` showed every sector's flow as "Inflow".
-  - `egx_stock_screener`'s liquidity filter never fired.
-  - `egx_fibonacci_retracement` always returned a null volume ratio.
-
-  The TA fetch now also requests `relative_volume_10d_calc` (the bar's volume
-  over the mean of the previous 10 bars) and `average_volume_10d_calc` (mean
-  volume of the last 10 bars), and the helpers use them. Stock scores and trade
-  quality scores change accordingly. `volume_analysis` gains `average_10`, and
-  `average_20` stays as a null key for compatibility.
-- **Volume tools never saw a volume baseline** (`volume_breakout_scanner`,
-  `smart_volume_scanner`, `volume_confirmation_analysis`): the volume ratio
-  was computed from a `volume.SMA20` column that was never fetched.
-  tradingview_ta doesn't request it, and TradingView's scanner has no
-  volume-SMA field. Since the baseline fallback was removed, the breakout
-  scans skipped every symbol and always returned an empty list, and
-  `volume_confirmation_analysis` always reported a 1.0x ratio. The ratio is
-  now TradingView's relative volume (`relative_volume_10d_calc`): the bar's
-  volume over the mean of the previous 10 bars at that timeframe. The scans
-  also move to a single scanner request for the whole exchange. They used to
-  run 100-symbol batches capped at the first 500 symbols, so on big
-  exchanges only the alphabetical head was scanned.
-- **US-stock scans failed or timed out** (`top_gainers`, `top_losers`,
-  `rating_filter`, `bollinger_scan`): the scans called `get_multiple_analysis`
-  in 200-symbol batches, each asking for ~90 indicator columns, so NASDAQ
-  (~5,000 tickers) took 25 requests and NYSE 14. The burst ran past the 30s
-  scan budget (`PARTIAL_DATA`) or tripped TradingView's empty-body throttling
-  (`ALL_BATCHES_FAILED`), so most NASDAQ/NYSE scans failed, and
-  `bollinger_scan`, which has no budget, could run for minutes. Each scan is
-  now a single scanner request for the eight columns it reads (about a second
-  for NASDAQ), with the same retry, 60s cache and stale-while-error fallback.
-  Results are unchanged.
-- **TradingView interval codes rejected as timeframes**: `"60"`, `"240"`,
-  `"15"`, `"5"`, `"1440"`, `"D"` and `"W"` are now accepted and mapped to
-  `1h`, `4h`, `15m`, `5m` and `1D` / `1W`. Integrations sending TradingView's
-  native codes used to silently get the tool's default timeframe instead
-  (a `"60"` request returned 15m data), and since 0.9.0's strict validation
-  they got `INVALID_TIMEFRAME`. Unsupported intervals (`30m`, `120`, ...)
-  still fail loudly.
-- **Futures watchlist returned nothing for the main US index futures** (#98):
-  `FUTURES_WATCHLIST` used exchange prefixes TradingView's scanner doesn't
-  index (`CME:ES1!` instead of `CME_MINI:ES1!`, likewise NQ, RTY, YM and EMD,
-  plus livestock under `CBOT` instead of `CME`). A wrong prefix returns 0
-  rows without an error, so `futures_watchlist`, `futures_category_snapshot`
-  and `futures_market_overview` were silently empty for those contracts.
-- **Stale US stock coinlists** (#96): `nasdaq.txt` and `nyse.txt` hadn't been
-  refreshed since 2025. About 1,500 entries were no longer listed on that
-  venue, about 1,600 newer listings were missing, and 18 tickers had moved
-  venue (WMT, AZN, KHC, ETSY, QBTS, QS and others), which broke error
-  suggestions, venue fallback and exchange-level scan coverage. Regenerated
-  from the scanner.
-
-### Added
-- **India and Indonesia**: NSE, BSE and IDX route to their TradingView markets
-  and ship scanner-built coinlists (stocks and depositary receipts) for
-  exchange-level scans. The benchmark indices resolve by name whatever exchange
-  the caller passes: `NIFTY` / `NIFTY50` / `^NSEI`, `BANKNIFTY` / `^NSEBANK`,
-  `SENSEX` / `^BSESN`, and `JKSE` / `^JKSE` / `IHSG` for the Jakarta Composite.
-- **European and Canadian stock exchanges** (#95, thanks @Zulimon): Euronext
-  Paris, Amsterdam, Brussels and Lisbon (`EPA`, `AMS`, `BRU`, `LIS`), Borsa
-  Italiana (`MIL`), London (`LSE`), SIX (`SIX`), Madrid (`BME`), Xetra
-  (`XETRA`), Frankfurt (`FWB`), Toronto (`TSX`) and TSX Venture (`TSXV`), plus
-  common aliases. Each routes to its TradingView market and symbol prefix and
-  ships a scanner-generated coinlist (stocks and depositary receipts) for
-  exchange-level scans. Euronext's four markets share one `EURONEXT` prefix,
-  so the market follows the venue the caller named. Venue fallback now stays
-  in the requested venue's market first, so a ticker that exists on both
-  sides of the Atlantic (MC is Moelis on NYSE, LVMH in Paris) doesn't jump
-  continents.
-- `scripts/refresh_coinlists.py` rebuilds the stock coinlists (US, European
-  and Canadian venues) from the scanner. `--check` reports drift without
-  writing (exit 1 if stale), and a guard refuses to write a list that shrank
-  suspiciously.
 
 ## [0.9.0] - 2026-08-26
 

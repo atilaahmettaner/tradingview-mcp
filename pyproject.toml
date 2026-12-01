@@ -1,14 +1,14 @@
 [project]
 name = "tradingview-mcp-server"
 version = "0.9.0"
-description = "MCP server that gives AI assistants market analysis: screeners, multi-timeframe technical analysis, walk-forward backtests and sentiment for crypto, stocks, forex and futures (39 tools)"
+description = "MCP server that gives AI assistants market analysis: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals (13 tools)"
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
 authors = [
   { name = "Atila Ahmettaner" }
 ]
 urls = { Repository = "https://github.com/atilaahmettaner/tradingview-mcp" }
-keywords = ["mcp", "tradingview", "crypto", "technical analysis", "screener", "backtesting", "walk-forward", "sentiment", "yahoo-finance", "trading", "agents", "algorithmic-trading", "equity-curve"]
+keywords = ["mcp", "crypto", "technical analysis", "backtesting", "walk-forward", "sentiment", "yahoo-finance", "trading", "agents", "algorithmic-trading", "equity-curve"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -30,26 +30,6 @@ dependencies = [
   # `uv pip install --system .` ignores uv.lock). Moving to the 2.x SDK
   # (FastMCP -> MCPServer) is a deliberate migration, not a drive-by resolve.
   "mcp[cli]>=1.14.0,<2",
-  # Declared directly, not just inherited via tradingview-screener: server.py
-  # imports pandas at module top (the issue #91 preload). If the screener pin
-  # ever changes or drops pandas, an undeclared transitive dep would break
-  # every install at import time — the exact failure mode the two pins above
-  # exist to prevent.
-  "pandas>=2",
-  # Upper bound excludes 3.x: python-dateutil 3.0.0 (21 Oct 2026) rewrote
-  # tz.tzfile, and pandas 2.3.3 then fails on dateutil time zones
-  # (pd.Timestamp(..., tz="dateutil/America/New_York") raises AttributeError:
-  # 'NoneType' object has no attribute 'total_seconds'). pandas only asks for
-  # >=2.8.2, so without this a Docker rebuild (which ignores uv.lock) pulls 3.0.0.
-  "python-dateutil>=2.8.2,<3",
-  "requests>=2.32",
-  # Pinned to ==3.0.0 on purpose. 3.2.0 makes a bare Query() default to a
-  # *stock* preset filter that silently returns 0 rows for crypto/futures
-  # scans, which would break coin/screener/futures tools. The Docker build uses
-  # `uv pip install --system .` (ignores uv.lock), so an open range would let a
-  # rebuild drift to 3.2.0 and break paid traffic. See futures_service._futures_query.
-  "tradingview-screener==3.0.0",
-  "tradingview-ta>=3.3.0",
 ]
 
 [project.scripts]
@@ -58,9 +38,6 @@ tradingview-mcp = "tradingview_mcp.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-tradingview_mcp = ["coinlist/*.txt"]
 
 [tool.uv]
 dev-dependencies = [
@@ -71,15 +48,6 @@ package = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-# Default runs stay hermetic — the real-network stress suite only runs when
-# explicitly selected: `pytest -m stress tests/stress`.
-addopts = '-m "not stress"'
-# Opt-in markers — only run when explicitly requested via -m so CI default
-# stays hermetic. The 'stress' suite hits real TradingView upstream and
-# asserts wall-clock bounds; ``pytest -m stress`` to run.
-markers = [
-    "stress: real-network stress tests (require live upstream; not in CI)",
-]
 
 [build-system]
 requires = ["setuptools>=61"]

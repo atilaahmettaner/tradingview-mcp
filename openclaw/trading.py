@@ -35,7 +35,7 @@ try:
     # the same function name and output shape (licensed news sentiment).
     from tradingview_mcp.core.services.marketaux_service import analyze_sentiment
 except ImportError as e:
-    print(json.dumps({"error": str(e), "fix": "Run: uv tool install tradingview-mcp-server"}))
+    print(json.dumps({"error": str(e), "fix": "Run: uv tool install 'git+https://github.com/atilaahmettaner/tradingmcp'"}))
     sys.exit(1)
 
 cmd = sys.argv[1] if len(sys.argv) > 1 else "help"

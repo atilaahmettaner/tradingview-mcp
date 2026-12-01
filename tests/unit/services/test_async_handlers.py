@@ -1,19 +1,14 @@
-"""Tests for the P4 async tool conversion.
+"""Tests for the async tool handlers.
 
 Verifies:
-- The 7 converted tool handlers are ``async def`` (so FastMCP awaits them
+- The async tool handlers are ``async def`` (so FastMCP awaits them
   cooperatively instead of blocking the event loop).
 - ``asyncio.gather`` over many parallel handler calls actually overlaps —
   total time is bounded by the slowest single call, not their sum.
-- ``combined_analysis`` fans its 3 sub-calls out in parallel.
 - True-async (``yahoo_price`` / ``stock_extended_hours``) and
-  threadpool-async (``top_gainers``/``multi_timeframe_analysis``/
-  ``volume_breakout_scanner``/``financial_news``/``combined_analysis``)
-  both unblock the event loop.
-- Errors propagate cleanly without leaving the event loop in a bad state.
+  threadpool-async (``financial_news``) both unblock the event loop.
 
-The tests stub every upstream call so they neither hit network nor depend
-on ``tradingview_ta`` / ``tradingview-screener`` being functional in CI.
+The tests stub every upstream call so they never hit the network.
 """
 from __future__ import annotations
 
@@ -27,14 +22,10 @@ import pytest
 from tradingview_mcp import server
 
 
-# Tools converted as part of P4. Any regression that flips one back to a
-# bare ``def`` should fail this immediately.
+# Any regression that flips one of these back to a bare ``def`` should fail
+# this immediately.
 ASYNC_HANDLERS = [
-    "top_gainers",
-    "volume_breakout_scanner",
-    "multi_timeframe_analysis",
     "financial_news",
-    "combined_analysis",
     "yahoo_price",
     "stock_extended_hours",
 ]
@@ -129,136 +120,6 @@ async def test_yahoo_price_runs_in_parallel(monkeypatch):
     )
 
 
-async def test_top_gainers_offloads_to_thread(monkeypatch):
-    """Sync screener call must run in a worker thread so the event loop
-    can interleave other tool calls."""
-    # Sleep inside the sync call simulates network I/O. If the handler
-    # called this directly (without to_thread) it would block the loop.
-    call_threads = []
-
-    def slow_screener(exchange, timeframe, limit):
-        import threading
-        call_threads.append(threading.get_ident())
-        time.sleep(0.2)
-        return [{"symbol": "X", "changePercent": 1.0, "indicators": {}}]
-
-    monkeypatch.setattr(server, "fetch_trending_analysis", slow_screener)
-
-    # While top_gainers is in flight, this sleep should also run
-    # concurrently → both finish in ~200ms, not 400ms.
-    start = time.perf_counter()
-
-    async def parallel_marker():
-        await asyncio.sleep(0.2)
-
-    gainers_task = asyncio.create_task(
-        server.top_gainers(exchange="KUCOIN", timeframe="15m", limit=5)
-    )
-    marker_task = asyncio.create_task(parallel_marker())
-    rows, _ = await asyncio.gather(gainers_task, marker_task)
-    elapsed = time.perf_counter() - start
-
-    assert isinstance(rows, list)
-    assert len(rows) == 1
-    # The worker thread must NOT be the main event loop thread.
-    import threading
-    assert call_threads[0] != threading.main_thread().ident
-    # Parallel ≈ 0.2s, sequential ≈ 0.4s. Bound midway to absorb CI jitter.
-    assert elapsed < 0.32, (
-        f"top_gainers + marker took {elapsed:.2f}s; expected ~0.2s if "
-        f"running concurrently. The handler may be blocking the event loop."
-    )
-
-
-async def test_combined_analysis_fans_subcalls_in_parallel(monkeypatch):
-    """combined_analysis used to do 3 sequential sync calls. Async fan-out
-    should make total wall-clock equal to the slowest single call, not
-    the sum of all three.
-    """
-    def slow_tech(symbol, exchange, timeframe):
-        time.sleep(0.2)
-        return {"market_sentiment": {"momentum": "Bullish", "buy_sell_signal": "BUY"}}
-
-    def slow_sentiment(symbol, category):
-        time.sleep(0.2)
-        return {
-            "sentiment_score": 0.3,
-            "sentiment_label": "Bullish",
-            "posts_analyzed": 12,
-        }
-
-    def slow_news(symbol, category, limit):
-        time.sleep(0.2)
-        return {"count": 3, "items": [{"title": "x"}, {"title": "y"}, {"title": "z"}]}
-
-    monkeypatch.setattr(server, "analyze_coin", slow_tech)
-    monkeypatch.setattr(server, "analyze_sentiment", slow_sentiment)
-    monkeypatch.setattr(server, "fetch_news_summary", slow_news)
-
-    start = time.perf_counter()
-    result = await server.combined_analysis("AAPL", exchange="NASDAQ", timeframe="1D")
-    elapsed = time.perf_counter() - start
-
-    # Sequential = ~600ms; parallel = ~200ms. Bound at 400ms to absorb
-    # CI jitter while still failing if someone removes the asyncio.gather.
-    assert elapsed < 0.4, (
-        f"combined_analysis took {elapsed:.2f}s; expected ~0.2s with the "
-        f"3-way parallel fan-out. Did asyncio.gather get unwound?"
-    )
-
-    # Confluence math should still work — proves the result wiring survived.
-    assert result["symbol"] == "AAPL"
-    assert result["confluence"]["signals_agree"] is True
-    assert result["confluence"]["confidence"] == "HIGH"
-    assert result["technical"]["market_sentiment"]["buy_sell_signal"] == "BUY"
-    assert result["sentiment"]["posts_analyzed"] == 12
-    assert result["news"]["count"] == 3
-
-
-# ---------------------------------------------------------------------------
-# Error propagation — async handlers must not eat exceptions silently
-# ---------------------------------------------------------------------------
-
-
-async def test_volume_breakout_scanner_translates_batch_failure(monkeypatch):
-    """BatchExecutionError raised inside the threadpool must surface as
-    the standard error envelope (not propagate as an exception)."""
-    from tradingview_mcp.core.errors import BatchExecutionError
-
-    def boom(*args, **kwargs):
-        raise BatchExecutionError(
-            batches_attempted=5,
-            batches_failed=5,
-            first_error="JSONDecodeError",
-        )
-
-    monkeypatch.setattr(server, "volume_breakout_scan", boom)
-
-    result = await server.volume_breakout_scanner(exchange="KUCOIN")
-    assert isinstance(result, dict)
-    assert "error" in result
-    assert result["error"]["code"] == "ALL_BATCHES_FAILED"
-    assert result["error"]["batches_attempted"] == 5
-    assert result["error"]["batches_failed"] == 5
-
-
-async def test_top_gainers_translates_batch_failure(monkeypatch):
-    from tradingview_mcp.core.errors import BatchExecutionError
-
-    def boom(*args, **kwargs):
-        raise BatchExecutionError(
-            batches_attempted=3,
-            batches_failed=3,
-            first_error="JSONDecodeError",
-        )
-
-    monkeypatch.setattr(server, "fetch_trending_analysis", boom)
-
-    result = await server.top_gainers(exchange="KUCOIN", timeframe="15m", limit=10)
-    assert isinstance(result, dict)
-    assert result["error"]["code"] == "ALL_BATCHES_FAILED"
-
-
 async def test_financial_news_offloads_feedparser(monkeypatch):
     """feedparser.parse() is sync. The handler must offload it so the loop
     stays free."""
@@ -287,24 +148,6 @@ async def test_financial_news_offloads_feedparser(monkeypatch):
         f"3 parallel financial_news calls took {elapsed:.2f}s; expected ~0.2s. "
         f"feedparser must be offloaded via asyncio.to_thread."
     )
-
-
-async def test_multi_timeframe_analysis_offloads(monkeypatch):
-    def slow_run(full_symbol, exchange):
-        time.sleep(0.2)
-        return {"symbol": full_symbol, "exchange": exchange, "ok": True}
-
-    monkeypatch.setattr(server, "run_multi_timeframe_analysis", slow_run)
-
-    start = time.perf_counter()
-    a, b = await asyncio.gather(
-        server.multi_timeframe_analysis("BTCUSDT", "KUCOIN"),
-        server.multi_timeframe_analysis("ETHUSDT", "KUCOIN"),
-    )
-    elapsed = time.perf_counter() - start
-    assert a["ok"] is True and b["ok"] is True
-    # Parallel ≈ 0.2s, sequential ≈ 0.4s — bound midway for CI jitter.
-    assert elapsed < 0.32
 
 
 # ---------------------------------------------------------------------------

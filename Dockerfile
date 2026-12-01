@@ -27,7 +27,7 @@ WORKDIR /app
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
 COPY --from=builder /usr/local/bin/tradingview-mcp /usr/local/bin/tradingview-mcp
 
-# Copy app source (needed for coinlist data files etc.)
+# Copy app source
 COPY --from=builder /app /app
 
 # eMudhra/emSign CA incident (Oct 2026): python base images built before the fix ship a pip and
