@@ -165,7 +165,7 @@ The agent calls the wrapper (`~/.openclaw/tools/trading.py`) with one of these c
 
 Strategies: `rsi`, `bollinger`, `macd`, `ema_cross`, `supertrend`, `donchian`, `rsi_pullback`, `keltner_breakout`, `triple_ema`.
 
-The wrapper covers prices, backtests and sentiment. Screeners, technical analysis, futures, options and the rest of the 39 tools need an MCP client (Claude, Cursor, ChatGPT, …) connected to the server.
+The wrapper covers prices, backtests and sentiment. Options, smart-money analysis and the other tools need an MCP client (Claude, Cursor, ChatGPT, …) connected to the server.
 
 ## Supported Markets
 

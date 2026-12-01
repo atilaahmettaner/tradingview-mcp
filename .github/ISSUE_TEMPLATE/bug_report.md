@@ -45,7 +45,7 @@ A clear and concise description of what actually happened.
 - **Exchange:** [e.g. KUCOIN, BINANCE]
 - **Symbol:** [e.g. BTCUSDT, AAPL]
 - **Timeframe:** [e.g. 15m, 1D]
-- **Tool Used:** [e.g. top_gainers, coin_analysis]
+- **Tool Used:** [e.g. yahoo_price, backtest_strategy]
 
 ## 🖼️ Screenshots/Logs
 If applicable, add screenshots or error logs to help explain your problem.

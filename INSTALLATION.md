@@ -1,6 +1,6 @@
 # 🛠️ Installation Guide - TradingView MCP Server
 
-> ☁️ **This is the self-hosting guide (free, MIT).** Prefer to skip the setup entirely? [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=installation), the hosted version of this server, gives you the same 39 tools in your AI app. In Claude, Cursor or Grok, add `https://mcp.tradingmcp.ai/mcp` as a connector and sign in: no key to paste. ChatGPT, Copilot and other MCP clients connect with a private link. From $9/mo with a 14-day money-back guarantee; self-hosting stays free.
+> ☁️ **This is the self-hosting guide (free, MIT).** Prefer to skip the setup entirely? [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=installation), the hosted version of this server, gives you these tools in your AI app. In Claude, Cursor or Grok, add `https://mcp.tradingmcp.ai/mcp` as a connector and sign in: no key to paste. ChatGPT, Copilot and other MCP clients connect with a private link. From $9/mo with a 14-day money-back guarantee; self-hosting stays free.
 
 ## Prerequisites
 
@@ -140,15 +140,15 @@ After adding the configuration:
 
 Ask Claude:
 ```
-"Can you show me the available TradingView tools?"
+"Can you show me the available TradingMCP tools?"
 ```
 
 You should see tools like:
-- `top_gainers`
-- `top_losers` 
-- `bollinger_scan`
-- `coin_analysis`
-- `consecutive_candles_scan`
+- `yahoo_price`
+- `market_snapshot`
+- `backtest_strategy`
+- `smart_money_analysis`
+- `stock_options_chain`
 
 ## Windows-Specific Installation Steps
 

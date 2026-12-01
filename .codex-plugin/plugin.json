@@ -1,36 +1,34 @@
 {
-  "name": "tradingview-mcp",
+  "name": "tradingmcp",
   "version": "0.9.0",
-  "description": "TradingView MCP server for market prices, screeners, sentiment, backtesting, and technical analysis.",
+  "description": "TradingMCP server for market prices, backtesting, options, smart-money analysis and news sentiment.",
   "author": {
-    "name": "TradingView MCP contributors"
+    "name": "TradingMCP contributors"
   },
-  "homepage": "https://github.com/atilaahmettaner/tradingview-mcp",
-  "repository": "https://github.com/atilaahmettaner/tradingview-mcp",
+  "homepage": "https://github.com/atilaahmettaner/tradingmcp",
+  "repository": "https://github.com/atilaahmettaner/tradingmcp",
   "license": "MIT",
   "keywords": [
     "mcp",
-    "tradingview",
     "market-data",
-    "technical-analysis",
     "backtesting"
   ],
   "mcpServers": "./.codex-mcp.json",
   "interface": {
-    "displayName": "TradingView MCP",
-    "shortDescription": "Market data and technical-analysis MCP tools",
-    "longDescription": "TradingView MCP server for market prices, screeners, sentiment, backtesting, and 30+ technical-analysis tools.",
-    "developerName": "TradingView MCP contributors",
+    "displayName": "TradingMCP",
+    "shortDescription": "Market data and backtesting MCP tools",
+    "longDescription": "TradingMCP server for market prices, backtesting, options, smart-money analysis and news sentiment.",
+    "developerName": "TradingMCP contributors",
     "category": "Productivity",
     "capabilities": [
       "Interactive"
     ],
-    "websiteURL": "https://github.com/atilaahmettaner/tradingview-mcp",
+    "websiteURL": "https://github.com/atilaahmettaner/tradingmcp",
     "defaultPrompt": [
-      "Show me the available TradingView MCP tools",
-      "Analyze BTCUSDT with TradingView MCP",
-      "Find today's top gainers with TradingView MCP"
+      "Show me the available TradingMCP tools",
+      "What did the market do today?",
+      "Backtest an RSI strategy on BTC-USD"
     ],
-    "brandColor": "#2962FF"
+    "brandColor": "#1D1E1B"
   }
 }

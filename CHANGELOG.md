@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Removed
+- **Every tool that read TradingView data, and the two libraries behind them**
+  (`tradingview-ta`, `tradingview-screener`). The server no longer contacts
+  TradingView. 26 tools are gone: `coin_analysis`, `multi_timeframe_analysis`,
+  `combined_analysis`, `multi_agent_analysis`, `volume_confirmation_analysis`,
+  the scanners (`top_gainers`, `top_losers`, `bollinger_scan`, `rating_filter`,
+  `consecutive_candles_scan`, `advanced_candle_pattern`,
+  `volume_breakout_scanner`, `smart_volume_scanner`), `stock_screener`,
+  `stock_prices`, the four `futures_*` tools and seven of the EGX tools
+  (`egx_smart_money_scanner` stays). The `exchanges://list` resource and the
+  bundled exchange symbol lists went with them.
+  - 13 tools remain: quotes and the market snapshot, extended hours, options,
+    smart-money analysis, backtests, news and sentiment.
+  - `pandas`, `python-dateutil` and `requests` are no longer dependencies.
+
 ### Fixed
 - **`stock_prices` failed on bare US tickers and Yahoo spellings**: it
   required `EXCHANGE:SYMBOL`, and AI clients list `NVDA, VOO, GLD …` without

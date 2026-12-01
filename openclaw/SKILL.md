@@ -1,6 +1,6 @@
 ---
 name: tradingview-mcp
-description: AI Trading Intelligence — live prices, 30+ technical indicators, backtesting (6 strategies), walk-forward overfitting detection, trade logs, equity curves, licensed news sentiment (Marketaux), and multi-market screener. Supports stocks, crypto, ETFs, indices, Turkish (BIST), and Egyptian (EGX) markets.
+description: AI Trading Intelligence — live prices, backtesting (6 strategies), walk-forward overfitting detection, trade logs, equity curves and licensed news sentiment (Marketaux). Supports stocks, crypto, ETFs, indices, Turkish (BIST), and Egyptian (EGX) markets.
 metadata: { "openclaw": { "emoji": "📈", "always": true, "homepage": "https://github.com/atilaahmettaner/tradingview-mcp" } }
 ---
 
@@ -10,10 +10,8 @@ You have a trading intelligence tool available via bash. **NEVER use `sessions_s
 
 Use this tool whenever users ask about:
 - Stock, crypto, ETF, or index prices
-- Technical analysis (RSI, MACD, Bollinger Bands, etc.)
 - Backtesting trading strategies
 - Market sentiment or news
-- Screening for trading opportunities
 
 ## How to Run Trading Tools
 
@@ -41,13 +39,6 @@ python3 ~/.openclaw/tools/trading.py <command> [args]
 | "Show me BTC and ETH prices" | `get_prices_bulk(symbols=["BTC-USD","ETH-USD"])` |
 | "How are markets today?" | `market_snapshot()` |
 
-### Technical Analysis
-| Intent | Tool |
-|--------|------|
-| "Analyze AAPL technically" | `technical_analysis(symbol="AAPL", exchange="NASDAQ", screener="america", interval="1h")` |
-| "What is the RSI for BTC?" | `calculate_rsi(symbol="BTC-USD", period="14")` |
-| "Supertrend signal for AAPL?" | `calculate_supertrend(symbol="AAPL")` |
-
 ### Backtesting
 | Intent | Tool |
 |--------|------|
@@ -62,15 +53,6 @@ python3 ~/.openclaw/tools/trading.py <command> [args]
 |--------|------|
 | "What is the news sentiment on BTC?" | `analyze_sentiment(symbol="BTC")` |
 | "Latest news on AAPL" | `fetch_news_summary(symbol="AAPL")` |
-| "Combine technical + sentiment" | `analyze_confluence(symbol="AAPL", exchange="NASDAQ")` |
-
-### Screener
-| Intent | Tool |
-|--------|------|
-| "Strong bullish stocks" | `screener_bullish(exchange="NASDAQ")` |
-| "Find oversold stocks" | `screener_oversold(exchange="NASDAQ")` |
-| "Scan Turkish BIST stocks" | `screener_bullish(exchange="BIST")` |
-| "Egyptian Exchange stocks" | `egx_stock_screen()` |
 
 ## Example Response Formats
 

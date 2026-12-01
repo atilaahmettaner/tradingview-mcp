@@ -17,7 +17,7 @@ from tradingview_mcp.server import mcp
 
 def _all_tools():
     tools = mcp._tool_manager.list_tools()
-    assert len(tools) >= 30, f"tool count suspiciously low: {len(tools)}"
+    assert len(tools) >= 13, f"tool count suspiciously low: {len(tools)}"
     return tools
 
 

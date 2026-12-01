@@ -9,7 +9,6 @@ server.py only swaps imports.
 Design constraints (free plan: 100 requests/day, 3 articles/request):
   - ONE underlying fetch per symbol serves BOTH news and sentiment —
     articles are the news; their entity sentiment scores are the sentiment.
-    combined_analysis therefore costs 1 request, not 2.
   - 4h TTL cache, stale entries retained: on a daily-timeframe product,
     4h-old headlines are fine, and stale beats empty when the budget runs out.
   - Hard daily budget (default 90, env-tunable): once spent, serve stale or a

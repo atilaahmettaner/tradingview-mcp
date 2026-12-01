@@ -86,12 +86,11 @@ src/tradingview_mcp/
 │   ├── services/         # Market data services
 │   ├── utils/           # Utility functions
 │   └── indicators/      # Technical indicators
-├── coinlist/            # Exchange symbol lists
 └── __init__.py
 ```
 
 ### Naming Conventions
-- **Functions:** `snake_case` (e.g., `get_top_gainers`)
+- **Functions:** `snake_case` (e.g., `get_market_snapshot`)
 - **Classes:** `PascalCase` (e.g., `MarketAnalyzer`)
 - **Constants:** `UPPER_SNAKE_CASE` (e.g., `DEFAULT_LIMIT`)
 - **Files:** `snake_case.py` (e.g., `market_utils.py`)
@@ -101,102 +100,34 @@ src/tradingview_mcp/
 ### Unit Tests
 ```python
 # Example test structure
-import pytest
-from src.tradingview_mcp.server import top_gainers
+from tradingview_mcp.core.utils.validators import normalize_yahoo_symbol
 
-def test_top_gainers_basic():
-    """Test basic top_gainers functionality"""
-    result = top_gainers(exchange="KUCOIN", limit=5)
-    
-    assert "symbols" in result
-    assert len(result["symbols"]) <= 5
-    assert result["exchange"] == "KUCOIN"
+def test_spot_gold_maps_to_futures():
+    """Yahoo has no spot gold, so XAUUSD is quoted from GC=F"""
+    assert normalize_yahoo_symbol("XAUUSD") == "GC=F"
 
-def test_top_gainers_invalid_exchange():
-    """Test error handling for invalid exchange"""
-    result = top_gainers(exchange="INVALID")
-    assert "error" in result
+def test_plain_symbol_is_uppercased():
+    assert normalize_yahoo_symbol("aapl") == "AAPL"
 ```
 
 ### Integration Tests
 ```python
+import asyncio
+from tradingview_mcp.server import yahoo_price
+
 def test_real_market_data():
     """Test with real market data (requires internet)"""
-    result = top_gainers(exchange="KUCOIN", timeframe="1D", limit=3)
-    
+    result = asyncio.run(yahoo_price("AAPL"))
+
     # Should get real data
-    assert "symbols" in result
-    assert len(result["symbols"]) > 0
-    
-    # Validate data structure
-    for symbol in result["symbols"]:
-        assert "symbol" in symbol
-        assert "changePercent" in symbol
-        assert isinstance(symbol["changePercent"], (int, float))
+    assert result["symbol"] == "AAPL"
+    assert isinstance(result["price"], (int, float))
 ```
 
 ### Test Coverage
 - Aim for >80% code coverage
 - Test both success and error paths
 - Include edge cases and boundary conditions
-
-## 🔧 Common Development Tasks
-
-### Adding a New Exchange
-1. **Update Exchange Lists:**
-   ```python
-   # In core/utils/validators.py
-   EXCHANGE_SCREENER = {
-       "NEW_EXCHANGE": "crypto",  # or "america", "turkey"
-       # ... existing exchanges
-   }
-   ```
-
-2. **Add Symbol List:**
-   ```bash
-   # Create coinlist/new_exchange.txt
-   echo "BTCUSDT\nETHUSDT\n..." > coinlist/new_exchange.txt
-   ```
-
-3. **Test Integration:**
-   ```python
-   # Test the new exchange
-   result = top_gainers(exchange="NEW_EXCHANGE")
-   ```
-
-### Adding New Technical Indicators
-1. **Create Indicator Function:**
-   ```python
-   # In core/indicators/custom.py
-   def calculate_custom_indicator(prices: List[float]) -> float:
-       """Calculate custom technical indicator"""
-       # Implementation here
-       return result
-   ```
-
-2. **Integrate in Analysis:**
-   ```python
-   # In server.py coin_analysis function
-   custom_value = calculate_custom_indicator(price_data)
-   result["technical_indicators"]["custom"] = custom_value
-   ```
-
-### Adding New Markets
-1. **Research TradingView Markets:**
-   - Check available markets in tradingview-screener
-   - Test data availability and reliability
-
-2. **Update Market Mappings:**
-   ```python
-   # Add market configuration
-   MARKET_CONFIGS = {
-       "NEW_MARKET": {
-           "screener": "new_market_code",
-           "timeframes": ["5m", "15m", "1h", "1D"],
-           "supported_symbols": ["SYMBOL1", "SYMBOL2"]
-       }
-   }
-   ```
 
 ## 📖 Documentation Standards
 
@@ -322,7 +253,6 @@ We recognize valuable contributions:
 
 ### Common Questions:
 - **How to debug API rate limits?** Use MCP Inspector with verbose logging
-- **Adding new timeframes?** Check TradingView screener support first  
 - **Performance optimization?** Focus on reducing API calls and caching
 
 ## 🎯 Project Goals
