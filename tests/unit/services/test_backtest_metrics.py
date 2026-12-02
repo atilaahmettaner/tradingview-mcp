@@ -11,7 +11,7 @@
 """
 from __future__ import annotations
 
-from tradingview_mcp.core.services import backtest_service
+from tradingmcp.core.services import backtest_service
 
 
 def _candle(date: str, price: float) -> dict:

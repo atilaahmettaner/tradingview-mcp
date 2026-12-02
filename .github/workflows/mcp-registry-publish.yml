@@ -8,6 +8,15 @@ name: Publish to MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish server.json (untick to run only the retire step)"
+        type: boolean
+        default: true
+      retire:
+        description: "Optional: full name of an earlier registry entry to hide"
+        required: false
+        default: ""
 
 jobs:
   publish:
@@ -26,4 +35,24 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server.json
+        if: inputs.publish
         run: ./mcp-publisher publish
+
+      # After a rename the entry under the earlier name would stay listed next
+      # to the new one. "deleted" hides every version of it from the default
+      # listings; the message points at the name in server.json. It can run
+      # by itself (publish unticked): a second publish of the same version is
+      # refused, so a retire that was forgotten or mistyped could not be
+      # repeated otherwise.
+      - name: Hide an earlier entry
+        if: inputs.retire != ''
+        env:
+          RETIRE: ${{ inputs.retire }}
+        run: |
+          current=$(jq -r .name server.json)
+          if [ "$RETIRE" = "$current" ]; then
+            echo "::error::retire names the current entry ($current); it would hide the server itself"
+            exit 1
+          fi
+          ./mcp-publisher status --status deleted --all-versions --yes \
+            --message "Renamed to $current" "$RETIRE"

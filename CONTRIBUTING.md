@@ -61,10 +61,10 @@ uv run mypy src/
 ### 4. Test Your Changes
 ```bash
 # Test the server locally
-uv run python src/tradingview_mcp/server.py
+uv run python src/tradingmcp/server.py
 
 # Test with MCP Inspector
-uv run mcp dev src/tradingview_mcp/server.py
+uv run mcp dev src/tradingmcp/server.py
 
 # Run integration tests
 uv run python test_api.py
@@ -80,7 +80,7 @@ uv run python test_api.py
 
 ### Code Organization
 ```
-src/tradingview_mcp/
+src/tradingmcp/
 ├── server.py              # Main MCP server
 ├── core/                  # Core business logic
 │   ├── services/         # Market data services
@@ -100,7 +100,7 @@ src/tradingview_mcp/
 ### Unit Tests
 ```python
 # Example test structure
-from tradingview_mcp.core.utils.validators import normalize_yahoo_symbol
+from tradingmcp.core.utils.validators import normalize_yahoo_symbol
 
 def test_spot_gold_maps_to_futures():
     """Yahoo has no spot gold, so XAUUSD is quoted from GC=F"""
@@ -113,7 +113,7 @@ def test_plain_symbol_is_uppercased():
 ### Integration Tests
 ```python
 import asyncio
-from tradingview_mcp.server import yahoo_price
+from tradingmcp.server import yahoo_price
 
 def test_real_market_data():
     """Test with real market data (requires internet)"""

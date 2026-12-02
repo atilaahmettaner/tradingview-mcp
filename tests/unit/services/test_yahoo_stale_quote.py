@@ -8,7 +8,7 @@ reported price 2.2 against a real 5.75 close, i.e. "-61.74%".
 """
 from __future__ import annotations
 
-from tradingview_mcp.core.services.yahoo_finance_service import _format_quote
+from tradingmcp.core.services.yahoo_finance_service import _format_quote
 
 # 2024-07-23 20:00 UTC — the frozen timestamp Yahoo returns for EGX symbols.
 STALE_TS = 1721764800

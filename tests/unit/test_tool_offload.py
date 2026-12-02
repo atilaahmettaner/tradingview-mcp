@@ -8,8 +8,8 @@ blanket guarantee so a future tool can't silently reintroduce a blocker.
 import asyncio
 import inspect
 
-from tradingview_mcp import server
-from tradingview_mcp.server import mcp
+from tradingmcp import server
+from tradingmcp.server import mcp
 
 
 def _tools():

@@ -2,7 +2,7 @@
 still carries the rows collected before the abort."""
 from __future__ import annotations
 
-from tradingview_mcp.core.errors import PartialDataError, exception_to_envelope
+from tradingmcp.core.errors import PartialDataError, exception_to_envelope
 
 
 def test_envelope_carries_rows_and_partial_code():

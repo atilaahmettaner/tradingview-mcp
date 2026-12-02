@@ -1,13 +1,13 @@
 [project]
-name = "tradingview-mcp-server"
-version = "0.9.0"
+name = "tradingmcp"
+version = "1.0.0"
 description = "MCP server that gives AI assistants market analysis: quotes, options, smart-money analysis, walk-forward backtests and news sentiment for stocks, crypto, FX and metals (13 tools)"
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
 authors = [
   { name = "Atila Ahmettaner" }
 ]
-urls = { Repository = "https://github.com/atilaahmettaner/tradingview-mcp" }
+urls = { Repository = "https://github.com/atilaahmettaner/tradingmcp" }
 keywords = ["mcp", "crypto", "technical analysis", "backtesting", "walk-forward", "sentiment", "yahoo-finance", "trading", "agents", "algorithmic-trading", "equity-curve"]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -34,10 +34,13 @@ dependencies = [
 
 [project.scripts]
 # Entry point now points to packaged module
-tradingview-mcp = "tradingview_mcp.server:main"
+tradingmcp = "tradingmcp.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+# Only this package: a stray directory under src/ (a leftover __pycache__
+# from an earlier layout, a scratch module) must never end up in a release.
+include = ["tradingmcp*"]
 
 [tool.uv]
 dev-dependencies = [

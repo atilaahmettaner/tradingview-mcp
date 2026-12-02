@@ -7,8 +7,8 @@ structured error without ever hitting Yahoo Finance.
 """
 from unittest.mock import patch
 
-from tradingview_mcp.core.services import backtest_service
-from tradingview_mcp.core.services.backtest_service import (
+from tradingmcp.core.services import backtest_service
+from tradingmcp.core.services.backtest_service import (
     _validate_numeric_inputs,
     run_backtest,
     walk_forward_backtest,

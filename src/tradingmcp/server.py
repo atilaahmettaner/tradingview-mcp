@@ -19,38 +19,38 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
 # ── Service imports ────────────────────────────────────────────────────────────
-from tradingview_mcp.core.services.marketaux_service import (
+from tradingmcp.core.services.marketaux_service import (
     analyze_sentiment,
     fetch_news_summary,
 )
-from tradingview_mcp.core.services.smart_money_service import (
+from tradingmcp.core.services.smart_money_service import (
     analyze_smart_money,
     scan_egx_smart_money,
 )
-from tradingview_mcp.core.services.yahoo_finance_service import (
+from tradingmcp.core.services.yahoo_finance_service import (
     get_price,
     get_price_async,
     get_market_snapshot,
 )
-from tradingview_mcp.core.services.bitcoin_market_service import get_bitcoin_market_pulse
-from tradingview_mcp.core.services.extended_hours_service import (
+from tradingmcp.core.services.bitcoin_market_service import get_bitcoin_market_pulse
+from tradingmcp.core.services.extended_hours_service import (
     get_extended_hours_price,
     get_extended_hours_price_async,
 )
-from tradingview_mcp.core.services.options_service import (
+from tradingmcp.core.services.options_service import (
     get_options_chain,
     get_unusual_options_activity,
 )
-from tradingview_mcp.core.services.backtest_service import (
+from tradingmcp.core.services.backtest_service import (
     run_backtest,
     compare_strategies as _compare_strategies,
     walk_forward_backtest,
 )
-from tradingview_mcp.core.utils.validators import (
+from tradingmcp.core.utils.validators import (
     normalize_yahoo_symbol,
     yahoo_metal_futures,
 )
-from tradingview_mcp.core.errors import exception_to_envelope
+from tradingmcp.core.errors import exception_to_envelope
 
 
 # ── MCP server instance ────────────────────────────────────────────────────────

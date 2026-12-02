@@ -1,8 +1,8 @@
-<!-- mcp-name: io.github.atilaahmettaner/tradingview-mcp -->
+<!-- mcp-name: io.github.atilaahmettaner/tradingmcp -->
 # TradingMCP: Market Data & Technical Analysis for AI Assistants
 
 <p align="center">
-  <a href="https://github.com/atilaahmettaner/tradingmcp/blob/main/assets/tradingmcp-film-15.mp4"><img src="https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/assets/tradingmcp-film-15.webp" width="820" alt="15-second product film: an AI is asked 'What did the market do today?', a live market board assembles, Ethereum is marked as the day's top mover and its daily chart with Bollinger Bands is drawn in the chat — TradingMCP, the hosted version of this server" /></a>
+  <a href="https://github.com/atilaahmettaner/tradingmcp/blob/main/assets/tradingmcp-film-15.mp4"><img src="https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/assets/tradingmcp-film-15.webp" width="820" alt="15-second product film: an AI is asked 'What did the market do today?', a market board assembles, Ethereum is marked as the day's top mover and its daily chart with Bollinger Bands is drawn in the chat — TradingMCP, the hosted version of this server" /></a>
   <br>
   <sub>15 seconds, real output (market data as of 13 Oct 2026) · this server, hosted as <a href="https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=film">TradingMCP</a> · <a href="https://github.com/atilaahmettaner/tradingmcp/blob/main/assets/tradingmcp-film-15.mp4">watch in full quality</a></sub>
 </p>
@@ -96,7 +96,7 @@ Backtest an RSI strategy on BTC on the daily timeframe
 pip install "git+https://github.com/atilaahmettaner/tradingmcp"
 ```
 
-> The tradingview-mcp-server package on PyPI is an earlier release with a different tool set. Install from this repository until a new package is published.
+> These commands install the current code from this GitHub repository.
 
 ### Optional: news & sentiment (free Marketaux key)
 
@@ -121,7 +121,7 @@ other tools work normally.
   "mcpServers": {
     "tradingmcp": {
       "command": "/Users/YOUR_USERNAME/.local/bin/uvx",
-      "args": ["--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingview-mcp"]
+      "args": ["--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingmcp"]
     }
   }
 }
@@ -137,12 +137,16 @@ This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.code
 ```bash
 git clone https://github.com/atilaahmettaner/tradingmcp
 cd tradingmcp
-uv run tradingview-mcp
+uv run tradingmcp
 ```
 
 ---
 
 ## 🛠️ Troubleshooting
+
+### `An executable named … is not provided by package tradingmcp`
+
+The command was renamed in 1.0.0. In your client config, change the command name (the argument after the repository URL) to `tradingmcp`; the config above is complete. The [changelog](https://github.com/atilaahmettaner/tradingmcp/blob/main/CHANGELOG.md) lists what each other way of running the server has to change.
 
 ### 🪟 Windows: `MCP error -32001: Request timed out` on first launch
 
@@ -170,7 +174,7 @@ Symptom — you see this in the Claude Desktop logs shortly after adding the con
   "mcpServers": {
     "tradingmcp": {
       "command": "uvx",
-      "args": ["--python", "3.13", "--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingview-mcp"]
+      "args": ["--python", "3.13", "--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingmcp"]
     }
   }
 }
@@ -222,7 +226,7 @@ else:
     ...
 ```
 
-Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingmcp/blob/main/src/tradingview_mcp/core/errors.py).
+Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingmcp/blob/main/src/tradingmcp/core/errors.py).
 
 </details>
 

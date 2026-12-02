@@ -1,5 +1,5 @@
 """
-Proxy Manager Service for tradingview-mcp.
+Proxy Manager Service for tradingmcp.
 
 Reads Webshare proxy credentials from ENVIRONMENT VARIABLES only.
 Never hardcode credentials in this file.
@@ -13,7 +13,7 @@ Setup:
 Or create a .env file (see .env.example) — never commit .env to git.
 
 Usage:
-    from tradingview_mcp.core.services.proxy_manager import get_proxy, build_opener_with_proxy
+    from tradingmcp.core.services.proxy_manager import get_proxy, build_opener_with_proxy
 
     proxies = get_proxy()                    # for requests library
     opener  = build_opener_with_proxy()      # for urllib
@@ -47,7 +47,7 @@ def _env_int(name: str, default: int) -> int:
         return int(raw)
     except ValueError:
         import sys
-        print(f"[tradingview_mcp] ignoring non-numeric {name}={raw!r}, "
+        print(f"[tradingmcp] ignoring non-numeric {name}={raw!r}, "
               f"using {default}", file=sys.stderr)
         return default
 
@@ -102,7 +102,7 @@ def get_httpx_proxy() -> Optional[str]:
 
 
 def build_opener_with_proxy(
-    user_agent: str = "tradingview-mcp/0.5.0",
+    user_agent: str = "tradingmcp/1.0.0",
 ) -> urllib.request.OpenerDirector:
     """
     Build a urllib OpenerDirector with proxy if configured, plain opener otherwise.
@@ -151,7 +151,7 @@ def check_proxy() -> dict:
         proxy_url = get_proxy_url()
         handler = urllib.request.ProxyHandler({"http": proxy_url, "https": proxy_url})
         opener  = urllib.request.build_opener(handler)
-        opener.addheaders = [("User-Agent", "tradingview-mcp/0.5.0")]
+        opener.addheaders = [("User-Agent", "tradingmcp/1.0.0")]
         req = urllib.request.Request("https://ipinfo.io/json")
         with opener.open(req, timeout=12) as resp:
             data = json.loads(resp.read())

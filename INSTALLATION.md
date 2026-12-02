@@ -10,7 +10,7 @@
 - **Claude Desktop or Codex** (for MCP integration)
 - **Internet Connection** (for market data access)
 
-> The tradingview-mcp-server package on PyPI is an earlier release with a different tool set. Install from this repository until a new package is published.
+> These commands install the current code from this GitHub repository.
 
 ## Step-by-Step Installation
 
@@ -59,7 +59,7 @@ The bundled Codex MCP configuration runs the server from this repository:
       "args": [
         "--from",
         "git+https://github.com/atilaahmettaner/tradingmcp",
-        "tradingview-mcp"
+        "tradingmcp"
       ]
     }
   }
@@ -103,7 +103,7 @@ Open the config file and add this configuration:
         "run",
         "--from",
         "git+https://github.com/atilaahmettaner/tradingmcp",
-        "tradingview-mcp"
+        "tradingmcp"
       ]
     }
   }
@@ -125,7 +125,7 @@ Open the config file and add this configuration:
         "run",
         "--from",
         "git+https://github.com/atilaahmettaner/tradingmcp",
-        "tradingview-mcp"
+        "tradingmcp"
       ]
     }
   }
@@ -183,7 +183,7 @@ You should see tools like:
      "mcpServers": {
        "tradingmcp-local": {
          "command": "C:\\Users\\YOUR_USERNAME\\tradingmcp\\.venv\\Scripts\\python.exe",
-         "args": ["C:\\Users\\YOUR_USERNAME\\tradingmcp\\src\\tradingview_mcp\\server.py"],
+         "args": ["C:\\Users\\YOUR_USERNAME\\tradingmcp\\src\\tradingmcp\\server.py"],
          "cwd": "C:\\Users\\YOUR_USERNAME\\tradingmcp"
        }
      }
@@ -212,7 +212,7 @@ cd tradingmcp
 uv sync
 
 # Test the server
-uv run python src/tradingview_mcp/server.py
+uv run python src/tradingmcp/server.py
 ```
 
 #### Claude Desktop Config for Local Setup:
@@ -223,7 +223,7 @@ uv run python src/tradingview_mcp/server.py
   "mcpServers": {
     "tradingmcp-local": {
       "command": "C:\\Users\\YourUsername\\tradingmcp\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\Users\\YourUsername\\tradingmcp\\src\\tradingview_mcp\\server.py"],
+      "args": ["C:\\Users\\YourUsername\\tradingmcp\\src\\tradingmcp\\server.py"],
       "cwd": "C:\\Users\\YourUsername\\tradingmcp"
     }
   }
@@ -236,7 +236,7 @@ uv run python src/tradingview_mcp/server.py
   "mcpServers": {
     "tradingmcp-local": {
       "command": "uv",
-      "args": ["run", "python", "src/tradingview_mcp/server.py"],
+      "args": ["run", "python", "src/tradingmcp/server.py"],
       "cwd": "/path/to/your/tradingmcp"
     }
   }
@@ -263,7 +263,7 @@ python -m venv .venv
 pip install -e .
 
 # Run server
-python src/tradingview_mcp/server.py
+python src/tradingmcp/server.py
 ```
 
 **macOS/Linux:**
@@ -280,7 +280,7 @@ source .venv/bin/activate
 pip install -e .
 
 # Run server
-python src/tradingview_mcp/server.py
+python src/tradingmcp/server.py
 ```
 
 **Claude Desktop Configuration:**
@@ -289,7 +289,7 @@ python src/tradingview_mcp/server.py
   "mcpServers": {
     "tradingmcp-venv": {
       "command": "C:\\Users\\YourUsername\\tradingmcp\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\Users\\YourUsername\\tradingmcp\\src\\tradingview_mcp\\server.py"],
+      "args": ["C:\\Users\\YourUsername\\tradingmcp\\src\\tradingmcp\\server.py"],
       "cwd": "C:\\Users\\YourUsername\\tradingmcp"
     }
   }
@@ -418,7 +418,7 @@ chmod -R 755 ~/path/to/tradingmcp
         "run", 
         "--from",
         "git+https://github.com/atilaahmettaner/tradingmcp",
-        "tradingview-mcp"
+        "tradingmcp"
       ],
       "env": {
         "MARKETAUX_API_TOKEN": "your_token_here"
@@ -434,7 +434,7 @@ chmod -R 755 ~/path/to/tradingmcp
   "mcpServers": {
     "tradingmcp-dev": {
       "command": "uv",
-      "args": ["run", "mcp", "dev", "src/tradingview_mcp/server.py"],
+      "args": ["run", "mcp", "dev", "src/tradingmcp/server.py"],
       "cwd": "/path/to/tradingmcp"
     }
   }
@@ -446,7 +446,7 @@ chmod -R 755 ~/path/to/tradingmcp
 1. **Check the logs:** Claude Desktop → Settings → Developer → View Logs
 2. **GitHub Issues:** [Report bugs here](https://github.com/atilaahmettaner/tradingmcp/issues)
 3. **Documentation:** [Main README](README.md)
-4. **Test locally:** Use `uv run python src/tradingview_mcp/server.py` to debug
+4. **Test locally:** Use `uv run python src/tradingmcp/server.py` to debug
 
 ---
 

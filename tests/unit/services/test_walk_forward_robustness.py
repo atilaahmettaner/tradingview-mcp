@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from tradingview_mcp.core.services import backtest_service
+from tradingmcp.core.services import backtest_service
 
 
 def _candles(n: int = 200) -> list[dict]:

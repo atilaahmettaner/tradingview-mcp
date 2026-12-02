@@ -19,7 +19,7 @@ from unittest import mock
 
 import pytest
 
-from tradingview_mcp import server
+from tradingmcp import server
 
 
 # Any regression that flips one of these back to a bare ``def`` should fail
@@ -158,7 +158,7 @@ async def test_financial_news_offloads_feedparser(monkeypatch):
 async def test_get_price_async_uses_format_helper(monkeypatch):
     """The async fetch path must produce the same dict shape as the sync
     path — same _format_quote helper feeds both."""
-    from tradingview_mcp.core.services import yahoo_finance_service as yf
+    from tradingmcp.core.services import yahoo_finance_service as yf
 
     sample_chart = {
         "meta": {
@@ -204,7 +204,7 @@ async def test_get_price_async_uses_format_helper(monkeypatch):
 
 
 async def test_get_extended_hours_price_async(monkeypatch):
-    from tradingview_mcp.core.services import extended_hours_service as eh
+    from tradingmcp.core.services import extended_hours_service as eh
 
     sample_data = {
         "chart": {

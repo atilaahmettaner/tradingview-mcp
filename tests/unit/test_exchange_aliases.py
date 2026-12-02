@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from tradingview_mcp.core.utils.validators import normalize_yahoo_symbol
+from tradingmcp.core.utils.validators import normalize_yahoo_symbol
 
 
 class TestTaiwanIndexAliases:

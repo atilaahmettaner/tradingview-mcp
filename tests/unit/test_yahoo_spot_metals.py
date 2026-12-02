@@ -17,9 +17,9 @@ from urllib.parse import unquote
 import httpx
 import pytest
 
-from tradingview_mcp import server
-from tradingview_mcp.core.services import yahoo_finance_service as yfs
-from tradingview_mcp.core.utils.validators import (
+from tradingmcp import server
+from tradingmcp.core.services import yahoo_finance_service as yfs
+from tradingmcp.core.utils.validators import (
     normalize_yahoo_symbol,
     yahoo_metal_futures,
 )

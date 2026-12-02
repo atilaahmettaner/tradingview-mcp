@@ -1,0 +1,112 @@
+# Publish the package to PyPI.
+#
+# No API token: PyPI trusts this workflow through GitHub OIDC ("trusted
+# publishing"). The publisher is registered on PyPI for this repository,
+# the workflow file name publish-pypi.yml and the environment "pypi"; a
+# renamed file or environment stops being trusted.
+#
+# Triggers:
+#   • a published GitHub release → its tag must be v<version in pyproject.toml>
+#   • workflow_dispatch          → publishes the version in pyproject.toml
+#
+# Only code that is on main is published: a manual run has to be started on
+# main, and a release has to point at a commit that main contains. These two
+# checks stop accidents. They do not stop someone who can push a branch (the
+# workflow file there is trusted the same way): for that, give the "pypi"
+# environment deployment rules (branch main, tags v*) or a required reviewer.
+#
+# PyPI never accepts the same version twice, so a second run for one version
+# fails at the upload and changes nothing.
+
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the ancestry check below needs main's history
+
+      - name: The commit is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_SHA is not on main; releases are published from main only"
+            exit 1
+          fi
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+          enable-cache: true
+
+      # Never publish a package whose code fails the unit suite.
+      - run: uv sync --dev
+      - run: uv run pytest tests/unit -q
+
+      - name: The release tag matches the package version
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(uv run python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::release tag $TAG does not match pyproject.toml version $version"
+            exit 1
+          fi
+
+      - name: Build the sdist and the wheel
+        run: uv build
+
+      # The unit suite above ran against the source tree and the locked
+      # dependencies. People who install from PyPI get the wheel and whatever
+      # versions resolve that day, so run the suite once more that way, and
+      # make sure the wheel holds this package and nothing else.
+      - name: Test the built wheel
+        run: |
+          uv venv /tmp/wheel-env
+          uv pip install --python /tmp/wheel-env/bin/python dist/*.whl pytest pytest-asyncio
+          /tmp/wheel-env/bin/python -m pytest tests/unit -q -p no:cacheprovider
+          /tmp/wheel-env/bin/tradingmcp --help > /dev/null
+          top=$(unzip -Z1 dist/*.whl | cut -d/ -f1 | grep -v '\.dist-info$' | sort -u | tr '\n' ' ')
+          if [ "$top" != "tradingmcp " ]; then
+            echo "::error::unexpected top-level entries in the wheel: $top"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # the OIDC token PyPI exchanges for an upload token
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Off for now; switch on once releases are cut from tags that stay.
+          attestations: false

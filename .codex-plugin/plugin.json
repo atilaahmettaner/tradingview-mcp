@@ -1,6 +1,6 @@
 {
   "name": "tradingmcp",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "description": "TradingMCP server for market prices, backtesting, options, smart-money analysis and news sentiment.",
   "author": {
     "name": "TradingMCP contributors"

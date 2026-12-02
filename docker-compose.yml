@@ -1,10 +1,9 @@
 services:
-  tradingview-mcp:
+  tradingmcp:
     build: .
-    # CI publishes to GHCR (see .github/workflows/publish-image.yml) — the old
-    # Docker Hub image (atilaahmet/tradingview-mcp) is not what CI builds.
+    # CI publishes this image to GHCR (see .github/workflows/publish-image.yml).
     image: ghcr.io/atilaahmettaner/tradingmcp:latest
-    container_name: tradingview-mcp
+    container_name: tradingmcp
     ports:
       - "8080:8000"
     restart: unless-stopped
