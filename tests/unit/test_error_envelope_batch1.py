@@ -1,6 +1,6 @@
 """exception_to_envelope: every failure becomes a structured envelope with a
 stable ``code`` and an explicit ``retryable`` flag."""
-from tradingview_mcp.core.errors import (
+from tradingmcp.core.errors import (
     BatchExecutionError,
     ScreenerServiceError,
     exception_to_envelope,

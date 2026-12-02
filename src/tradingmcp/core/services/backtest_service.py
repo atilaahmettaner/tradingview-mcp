@@ -1,5 +1,5 @@
 """
-Backtesting Service for tradingview-mcp — v3 (v0.7.0)
+Backtesting Service for tradingmcp — v3 (v0.7.0)
 
 Pure Python — no pandas, no numpy, no external backtesting libraries.
 
@@ -21,12 +21,12 @@ import urllib.request
 from datetime import datetime, timezone
 from typing import Optional
 
-from tradingview_mcp.core.services.indicators_calc import (
+from tradingmcp.core.services.indicators_calc import (
     calc_rsi, calc_bollinger, calc_macd, calc_ema, calc_sma, calc_atr,
     calc_supertrend, calc_donchian,
 )
 
-_UA       = "tradingview-mcp/0.7.0 backtest-bot"
+_UA       = "tradingmcp/1.0.0 backtest-bot"
 _YF_BASE  = "https://query1.finance.yahoo.com/v8/finance/chart"
 
 _VALID_PERIODS   = {"1mo", "3mo", "6mo", "1y", "2y"}
@@ -72,7 +72,7 @@ def _fetch_ohlcv(symbol: str, period: str, interval: str = "1d") -> list[dict]:
 
     if data is None:
         try:
-            from tradingview_mcp.core.services.proxy_manager import build_opener_with_proxy
+            from tradingmcp.core.services.proxy_manager import build_opener_with_proxy
             opener = build_opener_with_proxy(_UA)
             with opener.open(url, timeout=18) as resp:
                 data = json.loads(resp.read().decode("utf-8"))

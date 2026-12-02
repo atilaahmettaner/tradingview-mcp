@@ -1,4 +1,4 @@
-<!-- mcp-name: io.github.atilaahmettaner/tradingview-mcp -->
+<!-- mcp-name: io.github.atilaahmettaner/tradingmcp -->
 # TradingMCP: Market Data & Technical Analysis for AI Assistants
 
 <p align="center">
@@ -96,7 +96,7 @@ Backtest an RSI strategy on BTC on the daily timeframe
 pip install "git+https://github.com/atilaahmettaner/tradingmcp"
 ```
 
-> The tradingview-mcp-server package on PyPI is an earlier release with a different tool set. Install from this repository until a new package is published.
+> These commands install the current code from this GitHub repository.
 
 ### Optional: news & sentiment (free Marketaux key)
 
@@ -121,7 +121,7 @@ other tools work normally.
   "mcpServers": {
     "tradingmcp": {
       "command": "/Users/YOUR_USERNAME/.local/bin/uvx",
-      "args": ["--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingview-mcp"]
+      "args": ["--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingmcp"]
     }
   }
 }
@@ -137,12 +137,16 @@ This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.code
 ```bash
 git clone https://github.com/atilaahmettaner/tradingmcp
 cd tradingmcp
-uv run tradingview-mcp
+uv run tradingmcp
 ```
 
 ---
 
 ## 🛠️ Troubleshooting
+
+### `An executable named … is not provided by package tradingmcp`
+
+The command was renamed in 1.0.0. In your client config, change the command name (the argument after the repository URL) to `tradingmcp`; the config above is complete. The [changelog](https://github.com/atilaahmettaner/tradingmcp/blob/main/CHANGELOG.md) lists what each other way of running the server has to change.
 
 ### 🪟 Windows: `MCP error -32001: Request timed out` on first launch
 
@@ -170,7 +174,7 @@ Symptom — you see this in the Claude Desktop logs shortly after adding the con
   "mcpServers": {
     "tradingmcp": {
       "command": "uvx",
-      "args": ["--python", "3.13", "--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingview-mcp"]
+      "args": ["--python", "3.13", "--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingmcp"]
     }
   }
 }
@@ -222,7 +226,7 @@ else:
     ...
 ```
 
-Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingmcp/blob/main/src/tradingview_mcp/core/errors.py).
+Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingmcp/blob/main/src/tradingmcp/core/errors.py).
 
 </details>
 

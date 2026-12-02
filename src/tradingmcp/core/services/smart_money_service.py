@@ -24,10 +24,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from tradingview_mcp.core.errors import ErrorCode, make_error
-from tradingview_mcp.core.services.backtest_service import _fetch_ohlcv
-from tradingview_mcp.core.services.indicators_calc import calc_ema, calc_rsi
-from tradingview_mcp.core.utils.validators import yahoo_metal_futures
+from tradingmcp.core.errors import ErrorCode, make_error
+from tradingmcp.core.services.backtest_service import _fetch_ohlcv
+from tradingmcp.core.services.indicators_calc import calc_ema, calc_rsi
+from tradingmcp.core.utils.validators import yahoo_metal_futures
 
 _DISCLAIMER = (
     "Price/volume-derived proxy for institutional activity — not actual "
@@ -373,7 +373,7 @@ def scan_egx_smart_money(
     batch OHLCV endpoint) and ranks by the volume-flow composite score, with
     the MCDX-style and oscillator reads attached per row.
     """
-    from tradingview_mcp.core.data.egx_indices import EGX_INDICES
+    from tradingmcp.core.data.egx_indices import EGX_INDICES
 
     key = (index or "EGX30").upper().strip()
     if key not in EGX_INDICES:

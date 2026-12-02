@@ -28,13 +28,13 @@ from typing import Optional
 
 import httpx
 
-from tradingview_mcp.core.services.proxy_manager import (
+from tradingmcp.core.services.proxy_manager import (
     build_opener_with_proxy,
     get_httpx_proxy,
 )
 
 _TIMEOUT = 12
-_UA = "tradingview-mcp/0.5.0"
+_UA = "tradingmcp/1.0.0"
 _BASE = "https://query1.finance.yahoo.com/v8/finance/chart"
 
 

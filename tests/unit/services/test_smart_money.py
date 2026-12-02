@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from tradingview_mcp.core.services import smart_money_service as sm
+from tradingmcp.core.services import smart_money_service as sm
 
 
 def _candle(date, o, h, l, c, v):
@@ -149,7 +149,7 @@ class TestEgxScanner:
 
         fake_index = {"EGX30": {"get_symbols": lambda: ["EGX:AAA", "EGX:BBB", "EGX:CCC", "EGX:BAD"]}}
         with patch.object(sm, "analyze_smart_money", side_effect=fake_analyze), \
-             patch("tradingview_mcp.core.data.egx_indices.EGX_INDICES", fake_index):
+             patch("tradingmcp.core.data.egx_indices.EGX_INDICES", fake_index):
             r = sm.scan_egx_smart_money(index="EGX30", limit=2, min_score=30.0)
 
         assert [row["symbol"] for row in r["rows"]] == ["AAA", "BBB"]  # ranked, min_score drops CCC

@@ -11,7 +11,7 @@ regular close (`regularMarketPrice`), shown as `reference_close`.
 the open they still describe the last session's own move. After the open,
 `previousClose` is correct for everything and the old behaviour holds.
 """
-from tradingview_mcp.core.services.extended_hours_service import _shape_extended_hours
+from tradingmcp.core.services.extended_hours_service import _shape_extended_hours
 
 _REGULAR_START = 1_792_147_800
 _REGULAR_END = _REGULAR_START + 23_400  # 6.5h session

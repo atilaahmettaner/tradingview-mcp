@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.atilaahmettaner/tradingview-mcp",
+  "name": "io.github.atilaahmettaner/tradingmcp",
   "title": "TradingMCP",
   "description": "Market analysis for AI assistants: quotes, backtests, options, news sentiment, in-chat charts.",
   "repository": {
-    "url": "https://github.com/atilaahmettaner/tradingview-mcp",
+    "url": "https://github.com/atilaahmettaner/tradingmcp",
     "source": "github"
   },
-  "version": "0.9.1",
+  "version": "1.0.0",
   "websiteUrl": "https://tradingmcp.ai",
   "remotes": [
     {

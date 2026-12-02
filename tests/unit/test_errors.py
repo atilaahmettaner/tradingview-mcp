@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from tradingview_mcp.core.errors import (
+from tradingmcp.core.errors import (
     BatchExecutionError,
     ErrorCode,
     is_error,

@@ -12,7 +12,7 @@ deletes, sends, or mutates external state — so readOnlyHint must be True
 across the board (and that read-only posture is an approval advantage for a
 finance connector: no financial-transaction risk).
 """
-from tradingview_mcp.server import mcp
+from tradingmcp.server import mcp
 
 
 def _all_tools():

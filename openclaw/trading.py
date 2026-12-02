@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CLI wrapper for tradingview-mcp — called by OpenClaw agent via bash.
+CLI wrapper for tradingmcp — called by OpenClaw agent via bash.
 
 Usage:
     python3 trading.py price AAPL
@@ -17,23 +17,23 @@ import sys
 import json
 import os
 
-# Auto-discover site-packages for tradingview-mcp-server across uv installs
+# Auto-discover site-packages for tradingmcp across uv installs
 # (glob covers any home directory and Python version — no hardcoded paths).
 import glob
 candidates = glob.glob(
     os.path.expanduser(
-        "~/.local/share/uv/tools/tradingview-mcp-server/lib/python*/site-packages"
+        "~/.local/share/uv/tools/tradingmcp/lib/python*/site-packages"
     )
 )
 if candidates:
     sys.path.insert(0, candidates[0])
 
 try:
-    from tradingview_mcp.core.services.yahoo_finance_service import get_price, get_market_snapshot
-    from tradingview_mcp.core.services.backtest_service import run_backtest, compare_strategies, walk_forward_backtest
+    from tradingmcp.core.services.yahoo_finance_service import get_price, get_market_snapshot
+    from tradingmcp.core.services.backtest_service import run_backtest, compare_strategies, walk_forward_backtest
     # marketaux_service replaced the old Reddit-based sentiment_service with
     # the same function name and output shape (licensed news sentiment).
-    from tradingview_mcp.core.services.marketaux_service import analyze_sentiment
+    from tradingmcp.core.services.marketaux_service import analyze_sentiment
 except ImportError as e:
     print(json.dumps({"error": str(e), "fix": "Run: uv tool install 'git+https://github.com/atilaahmettaner/tradingmcp'"}))
     sys.exit(1)

@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
+### Changed (breaking)
+- **The package, its Python module and its command are now called
+  `tradingmcp`.** Imports come from `tradingmcp`, the server starts with the
+  `tradingmcp` command, and the MCP Registry name is
+  `io.github.atilaahmettaner/tradingmcp`. The earlier names have no alias,
+  so every way of running the server needs one change:
+  - **`uvx --from` or `uv tool run --from` this repository:** the config
+    stops at its next start. Change the command name, the argument after the
+    repository URL, to `tradingmcp` (the README has a complete config).
+  - **`server.py` from a clone:** the file is now `src/tradingmcp/server.py`.
+  - **Installed with `pip` or `uv tool install`:** install again and use the
+    `tradingmcp` command. An upgrade in place does not work (`uv tool
+    upgrade` stops because the package name changed), and installing
+    `tradingmcp` does not remove the earlier package: uninstall it too
+    (`uv tool list` or `pip list` shows its name), or its old command keeps
+    starting the old code.
+  - **OpenClaw:** also download `openclaw/trading.py` again.
+  - **Codex:** update the plugin.
+  - **Docker Compose:** the service and its container are renamed. Run
+    `docker compose down --remove-orphans` once, before or after you update;
+    otherwise the old container keeps port 8080.
+
 ### Removed
 - **Every tool that read market data from the previous screener provider, and
   the two client libraries behind them.** The server no longer contacts that

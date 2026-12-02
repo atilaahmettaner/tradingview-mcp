@@ -10,7 +10,7 @@ The fix compares the current bar (i) against the PRIOR window's channel
 network-free: they call `_run_donchian` directly with synthetic candles, so
 they never hit `_fetch_ohlcv` / any upstream.
 """
-from tradingview_mcp.core.services.backtest_service import _run_donchian
+from tradingmcp.core.services.backtest_service import _run_donchian
 
 
 def _candle(day: int, high: float, low: float, close: float | None = None) -> dict:

@@ -809,8 +809,8 @@ wheels = [
 ]
 
 [[package]]
-name = "tradingview-mcp-server"
-version = "0.9.0"
+name = "tradingmcp"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "feedparser" },

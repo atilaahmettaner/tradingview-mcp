@@ -25,7 +25,7 @@ WORKDIR /app
 
 # Copy installed packages from builder
 COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
-COPY --from=builder /usr/local/bin/tradingview-mcp /usr/local/bin/tradingview-mcp
+COPY --from=builder /usr/local/bin/tradingmcp /usr/local/bin/tradingmcp
 
 # Copy app source
 COPY --from=builder /app /app
@@ -46,5 +46,5 @@ HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
 
 # Run the MCP server over streamable-http (ideal for Docker/remote deployments)
-ENTRYPOINT ["tradingview-mcp"]
+ENTRYPOINT ["tradingmcp"]
 CMD ["streamable-http", "--host", "0.0.0.0", "--port", "8000"]
