@@ -5,9 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Removed
-- **Every tool that read TradingView data, and the two libraries behind them**
-  (`tradingview-ta`, `tradingview-screener`). The server no longer contacts
-  TradingView. 26 tools are gone: `coin_analysis`, `multi_timeframe_analysis`,
+- **Every tool that read market data from the previous screener provider, and
+  the two client libraries behind them.** The server no longer contacts that
+  provider. 26 tools are gone: `coin_analysis`, `multi_timeframe_analysis`,
   `combined_analysis`, `multi_agent_analysis`, `volume_confirmation_analysis`,
   the scanners (`top_gainers`, `top_losers`, `bollinger_scan`, `rating_filter`,
   `consecutive_candles_scan`, `advanced_candle_pattern`,
@@ -95,7 +95,7 @@ All notable changes to this project will be documented in this file.
 - **CI now runs the test suite** (Python 3.10–3.13 matrix) on every
   push/PR, and the Docker image publish is gated on it.
 - `pandas` declared as a direct dependency (server.py imports it at module
-  top; it previously arrived only via the tradingview-screener pin).
+  top; it previously arrived only through the screener library pin).
 - `docker-compose.yml` points at the GHCR image CI actually builds.
 - Real `SECURITY.md` (GitHub Security Advisories; 0.9.x supported).
 
@@ -129,14 +129,14 @@ All notable changes to this project will be documented in this file.
   historical (regression-tested).
 - **Backtest input validation**: initial capital and cost parameters are now
   validated instead of silently producing nonsense results.
-- **`coin_analysis` ATR null bug**: `tradingview_ta` omits the `ATR` column from
+- **`coin_analysis` ATR null bug**: the TA library omits the `ATR` column from
   its analysis payload, which left `indicators["ATR"]` (and every downstream
   consumer — stop-loss sizing, trade-quality score, volatility metrics) at
   `None` on every call. `analyze_coin` now falls back to a direct
-  `scanner.tradingview.com/<market>/scan` request via the new
+  screener `/<market>/scan` request via the new
   `fetch_atr_for_ticker()` helper in `screener_provider.py`. The lookup is
   best-effort (silent `None` on any network / parse failure) and only fires
-  when `tradingview_ta` returned no ATR, so it does not regress healthy
+  when the TA library returned no ATR, so it does not regress healthy
   payloads. Timeframe → resolution mapping is shared with the existing
   screener column logic (`5m→5`, `15m→15`, `1h→60`, `4h→240`, `1D/1W/1M`
   unchanged); unknown timeframes degrade to the unsuffixed `ATR` column.
@@ -168,12 +168,12 @@ All notable changes to this project will be documented in this file.
   `financial_news` and news-driven sentiment; without a token the news tools
   return empty results while everything else works normally.
 - **Reliability**: bounded HTTP timeouts with stale-while-error fallback,
-  retry + 60s TTL response cache, `tradingview_ta` request throttling,
+  retry + 60s TTL response cache, TA library request throttling,
   fast-fail on upstream outages.
 - Python support capped below 3.14 (`requires-python >=3.10,<3.14`) until the
   dependency stack publishes 3.14 wheels.
 - `requests` is now an explicit dependency in `pyproject.toml`. It was already
-  pulled in transitively by `tradingview-screener` / `tradingview-ta`, but the
+  pulled in transitively by the screener and TA libraries, but the
   new ATR injection path uses it directly, so it is no longer safe to rely on
   the transitive resolution.
 
@@ -245,7 +245,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 - **Real-Time Market Sentiment (Agent-Reach Integration)**: Integrated Reddit JSON API to track symbol sentiment across finance communities (`market_sentiment`).
 - **Live Financial News RSS**: Added `fetch_news` service via `feedparser` to track real-time headlines across Reuters, CoinDesk, and CoinTelegraph (`financial_news`).
-- **Combined Analysis Power Tool**: The new `combined_analysis` tool merges TradingView technicals, Reddit sentiment, and live news into a single confluence analysis (signals agree/conflict, confidence score, full recommendation).
+- **Combined Analysis Power Tool**: The new `combined_analysis` tool merges screener technicals, Reddit sentiment, and live news into a single confluence analysis (signals agree/conflict, confidence score, full recommendation).
 - Added `feedparser` dependency to `pyproject.toml`.
 
 ## [0.4.0] - 2026-03-29
@@ -271,7 +271,7 @@ All notable changes to this project will be documented in this file.
 - `volume_confirmation_analysis` was appending `"USDT"` to stock symbols — now exchange-aware with proper `EGX:SYMBOL` formatting.
 
 ### Changed
-- MCP server name updated to "TradingView Multi-Market Screener".
+- MCP server renamed to reflect multi-market (crypto and stock) screening.
 - All tool descriptions updated to reference both crypto and stock exchanges.
 - Added `is_stock_exchange()`, `get_market_type()`, and `STOCK_EXCHANGES` helpers to `validators.py`.
 
@@ -279,7 +279,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - **Docker Support**: Official Dockerfile and docker-compose.yml for easy 1-click self-hosting.
-- **PyPI Release**: Added proper metadata and structuring for PyPI distribution (`pip install tradingview-mcp`).
+- **PyPI Release**: Added proper metadata and structuring for PyPI distribution (`pip install` from PyPI).
 
 ## [0.2.0] - 2026-03-24
 

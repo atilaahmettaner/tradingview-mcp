@@ -12,7 +12,7 @@ Only the latest minor release receives security fixes.
 ## Reporting a Vulnerability
 
 Please report vulnerabilities privately via
-[GitHub Security Advisories](https://github.com/atilaahmettaner/tradingview-mcp/security/advisories/new)
+[GitHub Security Advisories](https://github.com/atilaahmettaner/tradingmcp/security/advisories/new)
 — do **not** open a public issue for security problems.
 
 You can expect an acknowledgement within a week. If the report is accepted,

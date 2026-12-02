@@ -52,14 +52,14 @@ Create or edit your `~/.openclaw/openclaw.json`:
 This is what tells the agent how to act as a trader.
 
 ```bash
-mkdir -p ~/.agents/skills/tradingview-mcp ~/.openclaw/tools
+mkdir -p ~/.agents/skills/tradingmcp ~/.openclaw/tools
 
 # Download the skill (instructions)
-curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/openclaw/SKILL.md \
-  -o ~/.agents/skills/tradingview-mcp/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/openclaw/SKILL.md \
+  -o ~/.agents/skills/tradingmcp/SKILL.md
 
 # Download the trading execution wrapper (tools)
-curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/openclaw/trading.py \
+curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/openclaw/trading.py \
   -o ~/.openclaw/tools/trading.py
 chmod +x ~/.openclaw/tools/trading.py
 ```
@@ -211,4 +211,4 @@ The server uses a direct + proxy fallback. Without a proxy, some symbols may fai
 
 ---
 
-For more, see the [TradingMCP README](https://github.com/atilaahmettaner/tradingview-mcp).
+For more, see the [TradingMCP README](https://github.com/atilaahmettaner/tradingmcp).
