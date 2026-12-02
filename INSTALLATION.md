@@ -54,7 +54,7 @@ The bundled Codex MCP configuration runs the server from this repository:
 ```json
 {
   "mcpServers": {
-    "tradingview": {
+    "tradingmcp": {
       "command": "uvx",
       "args": [
         "--from",
@@ -96,7 +96,7 @@ Open the config file and add this configuration:
 ```json
 {
   "mcpServers": {
-    "tradingview-mcp": {
+    "tradingmcp": {
       "command": "uv",
       "args": [
         "tool",
@@ -118,7 +118,7 @@ Open the config file and add this configuration:
       "command": "...",
       "args": ["..."]
     },
-    "tradingview-mcp": {
+    "tradingmcp": {
       "command": "uv",
       "args": [
         "tool",
@@ -164,8 +164,8 @@ You should see tools like:
 
 2. **Clone the Repository:**
    ```powershell
-   git clone https://github.com/atilaahmettaner/tradingview-mcp.git
-   cd tradingview-mcp
+   git clone https://github.com/atilaahmettaner/tradingmcp.git
+   cd tradingmcp
    ```
 
 3. **Install Dependencies:**
@@ -181,10 +181,10 @@ You should see tools like:
    ```json
    {
      "mcpServers": {
-       "tradingview-mcp-local": {
-         "command": "C:\\Users\\YOUR_USERNAME\\tradingview-mcp\\.venv\\Scripts\\python.exe",
-         "args": ["C:\\Users\\YOUR_USERNAME\\tradingview-mcp\\src\\tradingview_mcp\\server.py"],
-         "cwd": "C:\\Users\\YOUR_USERNAME\\tradingview-mcp"
+       "tradingmcp-local": {
+         "command": "C:\\Users\\YOUR_USERNAME\\tradingmcp\\.venv\\Scripts\\python.exe",
+         "args": ["C:\\Users\\YOUR_USERNAME\\tradingmcp\\src\\tradingview_mcp\\server.py"],
+         "cwd": "C:\\Users\\YOUR_USERNAME\\tradingmcp"
        }
      }
    }
@@ -205,8 +205,8 @@ If you want to modify the code or run it locally:
 
 ```bash
 # Clone the repository
-git clone https://github.com/atilaahmettaner/tradingview-mcp.git
-cd tradingview-mcp
+git clone https://github.com/atilaahmettaner/tradingmcp.git
+cd tradingmcp
 
 # Install dependencies
 uv sync
@@ -221,10 +221,10 @@ uv run python src/tradingview_mcp/server.py
 ```json
 {
   "mcpServers": {
-    "tradingview-mcp-local": {
-      "command": "C:\\Users\\YourUsername\\tradingview-mcp\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\Users\\YourUsername\\tradingview-mcp\\src\\tradingview_mcp\\server.py"],
-      "cwd": "C:\\Users\\YourUsername\\tradingview-mcp"
+    "tradingmcp-local": {
+      "command": "C:\\Users\\YourUsername\\tradingmcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\YourUsername\\tradingmcp\\src\\tradingview_mcp\\server.py"],
+      "cwd": "C:\\Users\\YourUsername\\tradingmcp"
     }
   }
 }
@@ -234,10 +234,10 @@ uv run python src/tradingview_mcp/server.py
 ```json
 {
   "mcpServers": {
-    "tradingview-mcp-local": {
+    "tradingmcp-local": {
       "command": "uv",
       "args": ["run", "python", "src/tradingview_mcp/server.py"],
-      "cwd": "/path/to/your/tradingview-mcp"
+      "cwd": "/path/to/your/tradingmcp"
     }
   }
 }
@@ -252,8 +252,8 @@ If you prefer traditional Python environments:
 **Windows:**
 ```powershell
 # Clone repository
-git clone https://github.com/atilaahmettaner/tradingview-mcp.git
-cd tradingview-mcp
+git clone https://github.com/atilaahmettaner/tradingmcp.git
+cd tradingmcp
 
 # Create virtual environment
 python -m venv .venv
@@ -269,8 +269,8 @@ python src/tradingview_mcp/server.py
 **macOS/Linux:**
 ```bash
 # Clone repository
-git clone https://github.com/atilaahmettaner/tradingview-mcp.git
-cd tradingview-mcp
+git clone https://github.com/atilaahmettaner/tradingmcp.git
+cd tradingmcp
 
 # Create virtual environment
 python -m venv .venv
@@ -287,10 +287,10 @@ python src/tradingview_mcp/server.py
 ```json
 {
   "mcpServers": {
-    "tradingview-mcp-venv": {
-      "command": "C:\\Users\\YourUsername\\tradingview-mcp\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\Users\\YourUsername\\tradingview-mcp\\src\\tradingview_mcp\\server.py"],
-      "cwd": "C:\\Users\\YourUsername\\tradingview-mcp"
+    "tradingmcp-venv": {
+      "command": "C:\\Users\\YourUsername\\tradingmcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\YourUsername\\tradingmcp\\src\\tradingview_mcp\\server.py"],
+      "cwd": "C:\\Users\\YourUsername\\tradingmcp"
     }
   }
 }
@@ -383,7 +383,7 @@ export PATH="$HOME/.cargo/bin:$PATH"
 ```powershell
 # Run PowerShell as Administrator and check permissions
 # Ensure your user has full control over the project directory
-icacls "C:\Users\YourUsername\tradingview-mcp" /grant "%USERNAME%":(F) /T
+icacls "C:\Users\YourUsername\tradingmcp" /grant "%USERNAME%":(F) /T
 
 # If using Windows Defender, add exclusion for the project folder
 ```
@@ -392,7 +392,7 @@ icacls "C:\Users\YourUsername\tradingview-mcp" /grant "%USERNAME%":(F) /T
 ```bash
 # Fix permissions
 chmod +x ~/.local/bin/uv
-chmod -R 755 ~/path/to/tradingview-mcp
+chmod -R 755 ~/path/to/tradingmcp
 ```
 
 ## Performance Optimization
@@ -411,7 +411,7 @@ chmod -R 755 ~/path/to/tradingview-mcp
 ```json
 {
   "mcpServers": {
-    "tradingview-mcp": {
+    "tradingmcp": {
       "command": "uv",
       "args": [
         "tool",
@@ -432,10 +432,10 @@ chmod -R 755 ~/path/to/tradingview-mcp
 ```json
 {
   "mcpServers": {
-    "tradingview-mcp-dev": {
+    "tradingmcp-dev": {
       "command": "uv",
       "args": ["run", "mcp", "dev", "src/tradingview_mcp/server.py"],
-      "cwd": "/path/to/tradingview-mcp"
+      "cwd": "/path/to/tradingmcp"
     }
   }
 }
@@ -444,7 +444,7 @@ chmod -R 755 ~/path/to/tradingview-mcp
 ## Getting Help
 
 1. **Check the logs:** Claude Desktop → Settings → Developer → View Logs
-2. **GitHub Issues:** [Report bugs here](https://github.com/atilaahmettaner/tradingview-mcp/issues)
+2. **GitHub Issues:** [Report bugs here](https://github.com/atilaahmettaner/tradingmcp/issues)
 3. **Documentation:** [Main README](README.md)
 4. **Test locally:** Use `uv run python src/tradingview_mcp/server.py` to debug
 

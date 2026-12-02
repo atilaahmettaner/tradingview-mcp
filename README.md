@@ -2,12 +2,12 @@
 # TradingMCP: Market Data & Technical Analysis for AI Assistants
 
 <p align="center">
-  <a href="https://github.com/atilaahmettaner/tradingview-mcp/blob/main/assets/tradingmcp-film-15.mp4"><img src="https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/assets/tradingmcp-film-15.webp" width="820" alt="15-second product film: an AI is asked 'What did the market do today?', a live market board assembles, Ethereum is marked as the day's top mover and its daily chart with Bollinger Bands is drawn in the chat — TradingMCP, the hosted version of this server" /></a>
+  <a href="https://github.com/atilaahmettaner/tradingmcp/blob/main/assets/tradingmcp-film-15.mp4"><img src="https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/assets/tradingmcp-film-15.webp" width="820" alt="15-second product film: an AI is asked 'What did the market do today?', a live market board assembles, Ethereum is marked as the day's top mover and its daily chart with Bollinger Bands is drawn in the chat — TradingMCP, the hosted version of this server" /></a>
   <br>
-  <sub>15 seconds, real output (market data as of 13 Oct 2026) · this server, hosted as <a href="https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=film">TradingMCP</a> · <a href="https://github.com/atilaahmettaner/tradingview-mcp/blob/main/assets/tradingmcp-film-15.mp4">watch in full quality</a></sub>
+  <sub>15 seconds, real output (market data as of 13 Oct 2026) · this server, hosted as <a href="https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=film">TradingMCP</a> · <a href="https://github.com/atilaahmettaner/tradingmcp/blob/main/assets/tradingmcp-film-15.mp4">watch in full quality</a></sub>
 </p>
 
-<a href="https://trendshift.io/repositories/25110" target="_blank"><img src="https://trendshift.io/api/badge/repositories/25110" alt="atilaahmettaner%2Ftradingview-mcp | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+<a href="https://trendshift.io/repositories/25110" target="_blank"><img src="https://trendshift.io/api/badge/repositories/25110" alt="atilaahmettaner%2Ftradingmcp | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
 **TradingMCP** is an open-source MCP server: market data, backtesting, options, smart-money analysis and news sentiment for Claude, ChatGPT, Cursor, Copilot, and any MCP client. Stocks, ETFs, indices, crypto, FX and metals.
 
@@ -49,7 +49,7 @@ Backtest an RSI strategy on BTC on the daily timeframe
 > [!TIP]
 > **Prefer zero setup? Use the hosted version.** [**TradingMCP**](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=tip) serves these tools, with charts drawn in the chat, in Claude, ChatGPT, Cursor, Grok and Copilot — no `uv` or Python to wrangle, and in Claude, Cursor and Grok you just sign in instead of pasting a key. **From $9/mo (Pro) or $29.99/mo (Pro+ — higher limits), with a 14-day money-back guarantee.** Self-hosting stays free forever; hosted is just for folks who'd rather skip the ops. *(Full self-host vs hosted comparison in Quick Start below.)*
 
-[![Tests](https://github.com/atilaahmettaner/tradingview-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/atilaahmettaner/tradingview-mcp/actions/workflows/test.yml)
+[![Tests](https://github.com/atilaahmettaner/tradingmcp/actions/workflows/test.yml/badge.svg)](https://github.com/atilaahmettaner/tradingmcp/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10-3.13](https://img.shields.io/badge/python-3.10--3.13-blue.svg)](https://www.python.org/downloads/)
 [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-❤️-pink?logo=github-sponsors)](https://github.com/sponsors/atilaahmettaner)
@@ -74,7 +74,7 @@ Backtest an RSI strategy on BTC on the daily timeframe
 > [!WARNING]
 > **Security notice: impersonating copies of this repository.** This project is **Python-only** and has **no official npm / Node.js package**. The only official sources are this repository (`atilaahmettaner/tradingmcp`) and the hosted version, TradingMCP, at [tradingmcp.ai](https://tradingmcp.ai/?utm_source=github&utm_medium=readme&utm_content=security_notice) (formerly pro.cryptosieve.com).
 >
-> Copies of this repository published under other accounts add a `package.json` whose dependencies install malware through npm (for example `oracle-redis`, [MAL-2026-16390](https://osv.dev/vulnerability/MAL-2026-16390)). If you cloned a "tradingview-mcp" repository from another account and ran `npm install`, treat that machine as compromised. Thanks to @roberttidball for the report (#101).
+> Copies of this repository published under other accounts add a `package.json` whose dependencies install malware through npm (for example `oracle-redis`, [MAL-2026-16390](https://osv.dev/vulnerability/MAL-2026-16390)). If you cloned a copy of this repository from another account and ran `npm install`, treat that machine as compromised. Thanks to @roberttidball for the report (#101).
 
 ## 🚀 Quick Start (5 Minutes)
 
@@ -119,7 +119,7 @@ other tools work normally.
 ```json
 {
   "mcpServers": {
-    "tradingview": {
+    "tradingmcp": {
       "command": "/Users/YOUR_USERNAME/.local/bin/uvx",
       "args": ["--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingview-mcp"]
     }
@@ -131,12 +131,12 @@ On Linux, replace `/Users/YOUR_USERNAME` with `/home/YOUR_USERNAME`. On Windows,
 
 ### Codex
 
-This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.codex-mcp.json`) that runs the server from this repository. Setup: [INSTALLATION.md → Codex Plugin](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/INSTALLATION.md#codex-plugin).
+This repository ships Codex plugin metadata (`.codex-plugin/plugin.json`, `.codex-mcp.json`) that runs the server from this repository. Setup: [INSTALLATION.md → Codex Plugin](https://github.com/atilaahmettaner/tradingmcp/blob/main/INSTALLATION.md#codex-plugin).
 
 ### Or run from source
 ```bash
-git clone https://github.com/atilaahmettaner/tradingview-mcp
-cd tradingview-mcp
+git clone https://github.com/atilaahmettaner/tradingmcp
+cd tradingmcp
 uv run tradingview-mcp
 ```
 
@@ -155,10 +155,10 @@ Python 3.14 is not supported yet: add `"--python", "3.13"` to the `uvx` args.
 Symptom — you see this in the Claude Desktop logs shortly after adding the config:
 
 ```
-[tradingview] Server started and connected successfully
-[tradingview] Message from client: initialize ...
+[tradingmcp] Server started and connected successfully
+[tradingmcp] Message from client: initialize ...
 [60 seconds later]
-[tradingview] notifications/cancelled — reason: "MCP error -32001: Request timed out"
+[tradingmcp] notifications/cancelled — reason: "MCP error -32001: Request timed out"
 ```
 
 **Why it happens:** Python 3.14 is not supported yet. `uvx` downloads the server, creates a fresh virtualenv, and installs dependencies the first time it runs. Some native dependencies in the MCP stack do not currently publish compatible Python 3.14 wheels, so installation can fall back to source builds or fail before Claude Desktop finishes initializing the server.
@@ -168,7 +168,7 @@ Symptom — you see this in the Claude Desktop logs shortly after adding the con
 ```json
 {
   "mcpServers": {
-    "tradingview": {
+    "tradingmcp": {
       "command": "uvx",
       "args": ["--python", "3.13", "--from", "git+https://github.com/atilaahmettaner/tradingmcp", "tradingview-mcp"]
     }
@@ -187,7 +187,7 @@ uv tool install --python 3.13 "git+https://github.com/atilaahmettaner/tradingmcp
 
 After the install finishes, start Claude Desktop with the normal config and the server will come up instantly (cache is already warm).
 
-> _Credit: [@wyh4444](https://github.com/wyh4444) for the original report in [#24](https://github.com/atilaahmettaner/tradingview-mcp/issues/24)._
+> _Credit: [@wyh4444](https://github.com/wyh4444) for the original report in [#24](https://github.com/atilaahmettaner/tradingmcp/issues/24)._
 
 </details>
 
@@ -207,7 +207,7 @@ Tools that have adopted the structured error format return either their normal p
 
 **Why:** the previous `[]` / `{"error": "Analysis failed: ..."}` strings made it impossible to distinguish "no matches today" from "upstream rate-limit cliff." The new envelope is programmatically branchable by `code`, and `retryable` tells the caller whether waiting and retrying can help (upstream storms pass; a missing dependency won't fix itself).
 
-**Coverage:** `smart_money_analysis` and `egx_smart_money_scanner` build their errors with the envelope helpers; the two options tools use them only for unexpected errors. Not migrated yet: `market_sentiment`, `financial_news`, the three backtest tools, `yahoo_price`, `market_snapshot`, `bitcoin_market_pulse` and `stock_extended_hours`; tracked in [#76](https://github.com/atilaahmettaner/tradingview-mcp/issues/76).
+**Coverage:** `smart_money_analysis` and `egx_smart_money_scanner` build their errors with the envelope helpers; the two options tools use them only for unexpected errors. Not migrated yet: `market_sentiment`, `financial_news`, the three backtest tools, `yahoo_price`, `market_snapshot`, `bitcoin_market_pulse` and `stock_extended_hours`; tracked in [#76](https://github.com/atilaahmettaner/tradingmcp/issues/76).
 
 **Detecting an error:**
 
@@ -222,7 +222,7 @@ else:
     ...
 ```
 
-Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/src/tradingview_mcp/core/errors.py).
+Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettaner/tradingmcp/blob/main/src/tradingview_mcp/core/errors.py).
 
 </details>
 
@@ -232,7 +232,7 @@ Stable codes are defined in [`core/errors.py`](https://github.com/atilaahmettane
 
 Connect this server to **Telegram, WhatsApp, Discord** and 20+ messaging platforms using [OpenClaw](https://openclaw.ai) — a self-hosted AI gateway. **Tested & verified on Hetzner VPS (Ubuntu 24.04).**
 
-👉 **[Full OpenClaw Setup Guide →](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/OPENCLAW.md)**
+👉 **[Full OpenClaw Setup Guide →](https://github.com/atilaahmettaner/tradingmcp/blob/main/OPENCLAW.md)**
 
 <details>
 <summary>Quick setup, model choice and common mistakes</summary>
@@ -271,10 +271,10 @@ openclaw config set acp.defaultAgent main
 openclaw configure --section model
 
 # 5. Install the skill + tool wrapper
-mkdir -p ~/.agents/skills/tradingview-mcp ~/.openclaw/tools
-curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/openclaw/SKILL.md \
-  -o ~/.agents/skills/tradingview-mcp/SKILL.md
-curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingview-mcp/main/openclaw/trading.py \
+mkdir -p ~/.agents/skills/tradingmcp ~/.openclaw/tools
+curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/openclaw/SKILL.md \
+  -o ~/.agents/skills/tradingmcp/SKILL.md
+curl -fsSL https://raw.githubusercontent.com/atilaahmettaner/tradingmcp/main/openclaw/trading.py \
   -o ~/.openclaw/tools/trading.py && chmod +x ~/.openclaw/tools/trading.py
 
 # 6. Start the gateway
@@ -436,7 +436,7 @@ This framework is **free and open source**, built in spare time. If it saves you
 
 ## 📄 License
 
-MIT License — see [LICENSE](https://github.com/atilaahmettaner/tradingview-mcp/blob/main/LICENSE) for details.
+MIT License — see [LICENSE](https://github.com/atilaahmettaner/tradingmcp/blob/main/LICENSE) for details.
 
 ---
 

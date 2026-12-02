@@ -5,12 +5,12 @@ Thank you for your interest in contributing to TradingMCP! This project aims to 
 ## 🌟 Ways to Contribute
 
 ### 🐛 Report Bugs
-- Found a bug? [Open an issue](https://github.com/atilaahmettaner/tradingview-mcp/issues/new)
+- Found a bug? [Open an issue](https://github.com/atilaahmettaner/tradingmcp/issues/new)
 - Include reproduction steps, expected vs actual behavior
 - Provide system info (OS, Python version, UV version)
 
 ### 💡 Suggest Features
-- Have an idea? [Create a feature request](https://github.com/atilaahmettaner/tradingview-mcp/issues/new)
+- Have an idea? [Create a feature request](https://github.com/atilaahmettaner/tradingmcp/issues/new)
 - Explain the use case and expected benefit
 - Consider implementation complexity
 
@@ -30,8 +30,8 @@ Thank you for your interest in contributing to TradingMCP! This project aims to 
 ```bash
 # Fork the repository on GitHub
 # Then clone your fork
-git clone https://github.com/YOUR-USERNAME/tradingview-mcp.git
-cd tradingview-mcp
+git clone https://github.com/YOUR-USERNAME/tradingmcp.git
+cd tradingmcp
 ```
 
 ### 2. Set Up Development Environment

@@ -1,7 +1,7 @@
 ---
-name: tradingview-mcp
+name: tradingmcp
 description: AI Trading Intelligence — live prices, backtesting (6 strategies), walk-forward overfitting detection, trade logs, equity curves and licensed news sentiment (Marketaux). Supports stocks, crypto, ETFs, indices, Turkish (BIST), and Egyptian (EGX) markets.
-metadata: { "openclaw": { "emoji": "📈", "always": true, "homepage": "https://github.com/atilaahmettaner/tradingview-mcp" } }
+metadata: { "openclaw": { "emoji": "📈", "always": true, "homepage": "https://github.com/atilaahmettaner/tradingmcp" } }
 ---
 
 # TradingMCP — AI Trading Intelligence
